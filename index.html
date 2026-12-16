@@ -6,12 +6,13 @@
 <title>2026 영화동아리 시상식</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#21040a;--vel:#6a0d1b;--vel2:#3b0711;--gold:#e8c56b;--gold2:#a87c2c;--ink:#fbf0dc;--mut:#d3b497;--line:rgba(232,197,107,.3)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.serif{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.1;margin:0}
+h1,h2,h3,.serif{font-family:"Noto Serif KR",serif;font-weight:700;line-height:1.15;letter-spacing:-.01em;margin:0}
+.en{font-family:Cinzel,"Noto Serif KR",serif;font-weight:500;letter-spacing:.16em}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
@@ -31,11 +32,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .val{position:absolute;top:0;left:0;right:0;height:38px;background:radial-gradient(circle at 24px -4px,#8a1224 30px,transparent 31px) 0 0/48px 38px;border-top:6px solid #8a1224;filter:drop-shadow(0 4px 0 var(--gold2))}
 .trophy{width:180px;height:auto;display:block;margin:4px auto 10px;filter:drop-shadow(0 0 30px rgba(246,220,142,.45))}
 .ed{color:var(--gold);font-weight:700;letter-spacing:.02em;margin:0 0 10px}
-.hero h1{font-size:clamp(34px,7vw,56px);color:var(--ink)}
+.hero h1{font-size:clamp(36px,7.5vw,62px);font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.hero .ed{font-family:Cinzel,serif;font-size:13px;letter-spacing:.28em;margin-bottom:14px}
+.hero .ko{display:block;margin-top:10px;font-family:"Noto Serif KR",serif;font-weight:500;letter-spacing:.3em;color:var(--gold);font-size:14px}
 .hero p.sub{max-width:520px;margin:14px auto 0;color:var(--mut)}
 .judges{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;position:relative}
 .jp{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--line);text-align:left}
-.jp b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#2a0709;font-family:"Nanum Myeongjo",serif}
+.jp b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#2a0709;font-family:"Noto Serif KR",serif}
 .jp small{display:block;color:var(--mut);font-size:13px;line-height:1.2}
 .jp.done{border-color:var(--gold)}
 </style>
@@ -58,10 +61,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
     <path d="M50 146H110L104 160H56Z" fill="url(#tg)"/>
     <rect x="30" y="160" width="100" height="32" rx="3" fill="#2b070d" stroke="#e8c56b"/>
     <rect x="38" y="167" width="84" height="18" rx="1" fill="none" stroke="#a87c2c"/>
-    <text x="80" y="180" text-anchor="middle" fill="#e8c56b" font-size="10" font-family="serif">2026 연지 &amp; 다인</text>
+    <text x="80" y="180" text-anchor="middle" fill="#e8c56b" font-size="10" font-family="Noto Serif KR, serif">2026 연지 &amp; 다인</text>
   </svg>
-  <p class="ed">제1회 영화동아리 어워즈</p>
-  <h1>둘만의 영화 시상식</h1>
+  <p class="ed">THE 1ST ANNUAL · FILM CLUB AWARDS 2026</p>
+  <h1>둘만의 영화 시상식<span class="ko">제1회 영화동아리 어워즈</span></h1>
   <p class="sub">함께 본 26편, 주인을 기다리는 트로피 20개. 심사위원은 단 두 명이에요.</p>
   <div class="judges" id="judges"></div>
 </header>
@@ -85,7 +88,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .who{text-align:center;padding:30px 0}
 .who h2{font-size:clamp(26px,5vw,36px);margin-bottom:8px}
 .who .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.who .row button{width:min(200px,42vw);padding:22px 10px;border-radius:18px;border:1px solid var(--gold);background:linear-gradient(var(--vel),var(--vel2));font-family:"Nanum Myeongjo",serif;font-size:24px;font-weight:800;color:var(--gold)}
+.who .row button{width:min(200px,42vw);padding:22px 10px;border-radius:18px;border:1px solid var(--gold);background:linear-gradient(var(--vel),var(--vel2));font-family:"Noto Serif KR",serif;font-size:24px;font-weight:800;color:var(--gold)}
 .bhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:6px}
 .bhead h2{font-size:clamp(26px,5vw,38px)}
 .swap{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px}
@@ -96,7 +99,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .cat{border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(160deg,rgba(106,13,27,.55),rgba(0,0,0,.2));display:flex;flex-direction:column;gap:10px}
 .cat.ok{border-color:var(--gold)}
 .cat .n{font-size:13px;color:var(--mut)}
-.cat h4{margin:0;font-family:"Nanum Myeongjo",serif;font-size:20px;line-height:1.2}
+.cat h4{margin:0;font-family:"Noto Serif KR",serif;font-size:20px;line-height:1.2}
 .cat p{margin:0;font-size:14px;color:var(--mut)}
 .choose,.cat input{width:100%;min-height:46px;border-radius:12px;border:1px dashed var(--gold2);background:rgba(0,0,0,.35);color:var(--ink);padding:10px 14px;text-align:left;font-size:16px}
 .choose{display:flex;align-items:center;gap:12px}
@@ -110,7 +113,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .bar{height:8px;border-radius:9px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .4s}
 .sealed{text-align:center;padding:30px 0}
-.wax{width:120px;height:120px;margin:10px auto 20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c8283c,#6e0a18 70%);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 8px rgba(0,0,0,.15);font-family:"Nanum Myeongjo",serif;font-size:28px;color:#f3c9a0}
+.wax{width:120px;height:120px;margin:10px auto 20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c8283c,#6e0a18 70%);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 8px rgba(0,0,0,.15);font-family:"Noto Serif KR",serif;font-size:28px;color:#f3c9a0}
 .sealed h2{font-size:clamp(26px,5vw,36px)}
 .sealed>p{color:var(--mut);max-width:460px;margin:12px auto 22px}
 .code{max-width:520px;margin:22px auto 0;text-align:left;padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.3)}
@@ -125,13 +128,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 <style>
 #ceremony{padding:0 0 80px}
 .stage{position:relative;text-align:center;padding:46px 18px 70px;background:radial-gradient(ellipse 40% 70% at 50% 0,rgba(255,232,180,.3),transparent 70%),radial-gradient(ellipse 70% 30% at 50% 100%,rgba(232,197,107,.18),transparent 70%),linear-gradient(var(--vel2),var(--bg));border-bottom:1px solid var(--line);min-height:560px}
-.stage .cnt{color:var(--gold);font-weight:700}
+.stage .cnt{color:var(--gold);font-family:Cinzel,"Noto Serif KR",serif;font-weight:500;letter-spacing:.2em;font-size:14px}
 .stage .g{display:inline-block;margin-top:6px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mut);font-size:14px}
-.stage h2{font-size:clamp(34px,7vw,58px);margin:16px auto 10px;max-width:800px}
+.stage h2{font-weight:900;letter-spacing:-.02em;font-size:clamp(34px,7vw,58px);margin:16px auto 10px;max-width:800px}
 .stage .d{color:var(--mut);max-width:520px;margin:0 auto}
 .env{position:relative;width:min(320px,78vw);aspect-ratio:1.6;margin:34px auto 26px;background:linear-gradient(#f2e2bb,#d4b97f);border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
 .env::before{content:"";position:absolute;inset:0 0 38% 0;background:linear-gradient(#e7d09d,#cbab6b);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8px 8px 0 0}
-.env .seal{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c8283c,#6e0a18 70%);display:grid;place-items:center;color:#f3c9a0;font-family:"Nanum Myeongjo",serif;font-weight:800}
+.env .seal{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c8283c,#6e0a18 70%);display:grid;place-items:center;color:#f3c9a0;font-family:"Noto Serif KR",serif;font-weight:800}
 .env.shake{animation:shake 2.6s ease-in-out infinite}
 @keyframes shake{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-2deg)}95%{transform:rotate(2deg)}}
 .picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;max-width:640px;margin:30px auto 0;animation:rise .7s ease-out}
@@ -139,13 +142,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .pk .tc{width:78px;flex:none}
 .pk>div{flex:1}
 .pk small{color:var(--mut)}
-.pk strong{display:block;font-family:"Nanum Myeongjo",serif;font-size:21px;margin-top:4px;line-height:1.25}
+.pk strong{display:block;font-family:"Noto Serif KR",serif;font-size:21px;margin-top:4px;line-height:1.25}
 .pk em{display:block;font-style:normal;color:var(--mut);font-size:14px;margin-top:6px}
 .win{max-width:560px;margin:26px auto 0;padding:26px 20px;border-radius:20px;border:2px solid var(--gold);background:radial-gradient(ellipse at 50% 0,rgba(246,222,149,.28),rgba(0,0,0,.3) 70%);animation:rise .9s ease-out}
 .win>svg{width:80px;display:block;margin:0 auto 6px}
 .win .tc{width:150px;margin:0 auto 14px;--fs:18px}
 .win small{color:var(--gold);font-weight:700}
-.win strong{display:block;font-family:"Nanum Myeongjo",serif;font-size:clamp(28px,6vw,42px);color:var(--gold);margin-top:6px;line-height:1.15}
+.win strong{display:block;font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(28px,6vw,42px);color:var(--gold);margin-top:6px;line-height:1.15}
 .win em{display:block;font-style:normal;color:var(--mut);margin-top:8px}
 .stars{display:block;margin-top:6px;color:var(--gold);font-size:14px;font-weight:700}
 .win .stars{font-size:16px;margin-top:12px}
@@ -191,8 +194,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .tc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.75))}
 .tc>*{position:relative;z-index:2}
 .tc svg.sc,.tc img{position:absolute;inset:0;width:100%;height:100%;z-index:0;object-fit:cover}
-.tc .no{position:absolute;top:8px;left:9px;font-size:10px;opacity:.85}
-.tc b{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:var(--fs,14px);line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.6);overflow-wrap:anywhere}
+.tc .no{position:absolute;top:8px;left:9px;font-size:10px;opacity:.9;font-family:Cinzel,serif;letter-spacing:.1em}
+.tc b{font-family:"Noto Serif KR",serif;font-weight:800;font-size:var(--fs,14px);line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.6);overflow-wrap:anywhere}
 .tc small{font-size:10px;opacity:.85}
 .choose .tc{width:38px;flex:none;border-radius:5px;padding:0;box-shadow:none}
 .choose .tc>*{display:none}
@@ -398,9 +401,9 @@ function renderShow(){
   }
   let stage;
   if(idx<0){
-    stage=`<p class="cnt">레드카펫 입장 완료</p><h2>지금부터 시상식을 시작합니다</h2><p class="d">20개 부문, 20개의 봉투. 한 부문씩 함께 열어봐요.</p><div class="nav"><button class="btn gold" data-go="0">시상식 시작</button></div>`;
+    stage=`<p class="cnt">RED CARPET</p><h2>지금부터 시상식을 시작합니다</h2><p class="d">20개 부문, 20개의 봉투. 한 부문씩 함께 열어봐요.</p><div class="nav"><button class="btn gold" data-go="0">시상식 시작</button></div>`;
   }else if(idx>=CATS.length){
-    stage=`<p class="cnt">폐막</p><h2>모든 트로피가 주인을 찾았어요</h2><p class="d">올해도 같이 봐줘서 고마워요. 내년 시상식에서 만나요.</p><div class="nav"><button class="btn" data-go="${CATS.length-1}">마지막 부문 다시 보기</button><button class="btn" data-go="0">처음부터 다시 보기</button></div>`;
+    stage=`<p class="cnt">CLOSING</p><h2>모든 트로피가 주인을 찾았어요</h2><p class="d">올해도 같이 봐줘서 고마워요. 내년 시상식에서 만나요.</p><div class="nav"><button class="btn" data-go="${CATS.length-1}">마지막 부문 다시 보기</button><button class="btn" data-go="0">처음부터 다시 보기</button></div>`;
   }else{
     const c=CATS[idx],r=R[c.id]||{};
     const a=B.yeonji.picks[c.id]||{},b=B.dain.picks[c.id]||{};
@@ -417,9 +420,9 @@ function renderShow(){
         body+=`<div class="decide"><p>심사위원 의견이 갈렸어요. 토론 후 결정해 주세요.</p><div class="row">${a.v?`<button class="btn" data-win="a">${esc(a.v)}</button>`:""}${b.v?`<button class="btn" data-win="b">${esc(b.v)}</button>`:""}${a.v&&b.v?'<button class="btn gold" data-win="j">공동 수상</button>':""}</div></div>`;
       }
     }
-    stage=`<p class="cnt">부문 ${idx+1} / 20</p><span class="g">${esc(c.g)}</span><h2>${esc(c.n)}</h2><p class="d">${esc(c.d)}</p>${body}<div class="nav"><button class="btn" data-go="${idx-1}" ${idx<=0?"disabled":""}>이전 부문</button><button class="btn ${r.winner?"gold":""}" data-go="${idx+1}">${idx===CATS.length-1?"폐막하기":"다음 부문"}</button></div>`;
+    stage=`<p class="cnt">CATEGORY ${String(idx+1).padStart(2,"0")} / 20</p><span class="g">${esc(c.g)}</span><h2>${esc(c.n)}</h2><p class="d">${esc(c.d)}</p>${body}<div class="nav"><button class="btn" data-go="${idx-1}" ${idx<=0?"disabled":""}>이전 부문</button><button class="btn ${r.winner?"gold":""}" data-go="${idx+1}">${idx===CATS.length-1?"폐막하기":"다음 부문"}</button></div>`;
   }
-  el.innerHTML=`<div class="stage">${stage}</div><div class="wrap roll"><h3>명예의 전당</h3><p class="muted" style="margin:0">부문을 누르면 그 무대로 이동해요.</p><ol>${CATS.map((c,i)=>{const w=R[c.id]?.winner;return `<li class="${i===idx?"cur":""}"><button data-go="${i}"><span class="no">${i+1}</span><span class="t"><small>${esc(c.g)} · ${esc(c.n)}</small>${w?`<b>${esc(w)}</b>`:'<span class="muted">발표 전</span>'}</span></button></li>`}).join("")}</ol></div>`;
+  el.innerHTML=`<div class="stage">${stage}</div><div class="wrap roll"><h3>명예의 전당</h3><p class="muted" style="margin:0">부문을 누르면 그 무대로 이동해요.</p><ol>${CATS.map((c,i)=>{const w=R[c.id]?.winner;return `<li class="${i===idx?"cur":""}"><button data-go="${i}"><span class="no en" style="letter-spacing:0">${i+1}</span><span class="t"><small>${esc(c.g)} · ${esc(c.n)}</small>${w?`<b>${esc(w)}</b>`:'<span class="muted">발표 전</span>'}</span></button></li>`}).join("")}</ol></div>`;
 }
 function renderAlbum(){
   $("#album-body").innerHTML=`<div class="bhead"><div><p class="ed" style="margin:0 0 6px">2026 상영작 26편</p><h2>필름 앨범</h2></div></div><p class="muted" style="margin:6px 0 0">영화마다 그날 찍은 사진을 올려보세요. 티켓, 팝콘, 영화관 앞 사진 모두 좋아요. 올린 사진은 투표용지와 시상식 무대에도 나와요. 사진은 이 브라우저에만 저장돼요.</p><div class="alb">${FILMS.map((f,i)=>`<figure>${poster(i)}<div class="acts"><button data-up="${i}">${PH[i]?"사진 바꾸기":"사진 올리기"}</button>${PH[i]?`<button data-rm="${i}">지우기</button>`:""}</div></figure>`).join("")}</div>`;
