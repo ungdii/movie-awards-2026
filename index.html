@@ -6,9 +6,9 @@
 <title>2026 영화동아리 시상식</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Serif+KR:wght@300;500;700;900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#21040a;--vel:#6a0d1b;--vel2:#3b0711;--gold:#e8c56b;--gold2:#a87c2c;--ink:#fbf0dc;--mut:#d3b497;--line:rgba(232,197,107,.3)}
+:root{color-scheme:dark;--bg:#0b0907;--vel:#1c1813;--vel2:#110e0b;--gold:#dcb45e;--gold2:#8f6a26;--ink:#f6eedd;--mut:#b3a387;--line:rgba(220,180,94,.26)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.serif{font-family:"Noto Serif KR",serif;font-weight:700;line-height:1.15;letter-spacing:-.01em;margin:0}
@@ -43,7 +43,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .jp.done{border-color:var(--gold)}
 </style>
 <header class="hero">
-  <div class="val"></div><div class="cur l"></div><div class="cur r"></div>
+  <div class="rays"></div>
   <svg class="trophy" viewBox="0 0 160 200" aria-hidden="true">
     <defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".45" stop-color="#f8e19a"/><stop offset="1" stop-color="#9c7326"/></linearGradient></defs>
     <g fill="url(#tg)">
@@ -63,8 +63,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
     <rect x="38" y="167" width="84" height="18" rx="1" fill="none" stroke="#a87c2c"/>
     <text x="80" y="180" text-anchor="middle" fill="#e8c56b" font-size="10" font-family="Noto Serif KR, serif">2026 연지 &amp; 다인</text>
   </svg>
-  <p class="ed">THE 1ST ANNUAL · FILM CLUB AWARDS 2026</p>
-  <h1>둘만의 영화 시상식<span class="ko">제1회 영화동아리 어워즈</span></h1>
+  <div class="rule"><span></span><em class="en">2026</em><span></span></div>
+  <h1 class="gt">둘만의 영화 시상식</h1>
+  <p class="en sub2">THE FIRST ANNUAL FILM CLUB AWARDS</p>
   <p class="sub">함께 본 26편, 주인을 기다리는 트로피 20개. 심사위원은 단 두 명이에요.</p>
   <div class="judges" id="judges"></div>
 </header>
@@ -208,6 +209,41 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .alb .acts button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.3);font-size:14px;color:var(--gold)}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 40px}
 footer button{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;font-size:13px}
+/* 오스카풍 블랙 & 골드 */
+.hero{background:radial-gradient(ellipse 36% 58% at 50% 16%,rgba(255,214,140,.3),transparent 70%),#0b0907;padding:58px 18px 50px;border-bottom:1px solid var(--line)}
+.rays{position:absolute;left:0;right:0;top:-10%;height:110%;background:repeating-conic-gradient(from 0deg at 50% 20%,rgba(255,222,155,.08) 0 3deg,transparent 3deg 11deg);-webkit-mask-image:radial-gradient(ellipse 55% 62% at 50% 20%,#000 15%,transparent 70%);mask-image:radial-gradient(ellipse 55% 62% at 50% 20%,#000 15%,transparent 70%);pointer-events:none}
+.hero>*{position:relative}
+.trophy{width:200px;filter:drop-shadow(0 0 44px rgba(255,208,125,.6))}
+.rule{display:flex;align-items:center;gap:18px;max-width:560px;margin:22px auto 14px}
+.rule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule span:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+.rule em{font-style:normal;color:var(--gold);font-size:16px}
+.gt,.stage h2{background:linear-gradient(180deg,#f9e4a8 0%,#e3b95c 55%,#a87a2c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{font-size:clamp(38px,8.5vw,76px);font-weight:300;letter-spacing:.08em;line-height:1.1}
+.sub2{color:var(--gold);font-size:12px;letter-spacing:.34em;margin:16px 0 0}
+.hero p.sub{margin-top:18px}
+.jp{background:rgba(255,255,255,.03);border-radius:4px}
+.jp b{border-radius:2px}
+.btn{border-radius:2px;letter-spacing:.06em}
+.btn.gold{background:linear-gradient(180deg,#f4d98f,#b8892f)}
+.tabs{background:rgba(11,9,7,.95)}
+.tabs a{border-radius:0;border-bottom:2px solid transparent;letter-spacing:.08em}
+.tabs a[aria-current=page]{background:none;border-bottom-color:var(--gold);color:var(--gold)}
+.who .row button{border-radius:4px;background:#13110e}
+.grp h3{font-weight:500;letter-spacing:.06em}
+.grp h3::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.cat{background:#13110e;border-radius:4px}
+.choose,.cat input{border-radius:3px}
+.sealbar{background:linear-gradient(transparent,rgba(11,9,7,.97) 30%)}
+.stage{background:radial-gradient(ellipse 28% 78% at 50% 0,rgba(255,226,160,.3),transparent 72%),radial-gradient(ellipse 60% 18% at 50% 100%,rgba(220,180,94,.15),transparent 70%),#0b0907}
+.stage h2{font-weight:500;letter-spacing:.04em}
+.stage .g{border-radius:2px}
+.pk,.roll li,.code{border-radius:4px;background:#13110e}
+.win{border-radius:4px;border-width:1px;background:radial-gradient(ellipse at 50% 0,rgba(246,222,149,.18),#0b0907 72%)}
+.win strong{background:linear-gradient(180deg,#fff3cc,#ecc872 45%,#a87a2c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel{background:#100d0a;border-radius:8px 8px 0 0}
+.films button,.alb .acts button{border-radius:4px}
+.tc{border-radius:4px}
 </style>
 <div class="sheet" id="sheet" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sh-t">
