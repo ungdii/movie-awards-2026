@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 영화동아리 시상식</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#21040a;--vel:#6a0d1b;--vel2:#3b0711;--gold:#e8c56b;--gold2:#a87c2c;--ink:#fbf0dc;--mut:#d3b497;--line:rgba(232,197,107,.3)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Nanum Myeongjo",serif;font-weight:800;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.btn{min-height:44px;padding:10px 22px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:700}
+.btn.gold{background:linear-gradient(180deg,#f6de95,#c6963a);color:#2a0709;border:0;box-shadow:0 6px 24px rgba(232,197,107,.3)}
+.btn:disabled{opacity:.4;cursor:default;box-shadow:none}
+.muted{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;text-align:center;padding:64px 18px 44px;min-height:470px;background:radial-gradient(ellipse 46% 80% at 50% -5%,rgba(255,226,160,.42),transparent 72%),linear-gradient(var(--vel2),var(--bg))}
+.cur{position:absolute;top:0;bottom:0;width:15%;background:repeating-linear-gradient(90deg,#8a1224 0 16px,#4c0813 16px 34px);box-shadow:inset -30px 0 50px rgba(0,0,0,.55)}
+.cur.l{left:0;border-bottom-right-radius:60% 12%}.cur.r{right:0;transform:scaleX(-1);border-bottom-right-radius:60% 12%}
+.val{position:absolute;top:0;left:0;right:0;height:38px;background:radial-gradient(circle at 24px -4px,#8a1224 30px,transparent 31px) 0 0/48px 38px;border-top:6px solid #8a1224;filter:drop-shadow(0 4px 0 var(--gold2))}
+.trophy{width:180px;height:auto;display:block;margin:4px auto 10px;filter:drop-shadow(0 0 30px rgba(246,220,142,.45))}
+.ed{color:var(--gold);font-weight:700;letter-spacing:.02em;margin:0 0 10px}
+.hero h1{font-size:clamp(34px,7vw,56px);color:var(--ink)}
+.hero p.sub{max-width:520px;margin:14px auto 0;color:var(--mut)}
+.judges{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;position:relative}
+.jp{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid var(--line);text-align:left}
+.jp b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#2a0709;font-family:"Nanum Myeongjo",serif}
+.jp small{display:block;color:var(--mut);font-size:13px;line-height:1.2}
+.jp.done{border-color:var(--gold)}
+</style>
+<header class="hero">
+  <div class="val"></div><div class="cur l"></div><div class="cur r"></div>
+  <svg class="trophy" viewBox="0 0 160 200" aria-hidden="true">
+    <defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".45" stop-color="#f8e19a"/><stop offset="1" stop-color="#9c7326"/></linearGradient></defs>
+    <g fill="url(#tg)">
+      <ellipse cx="66" cy="24" rx="8.5" ry="10.5"/><ellipse cx="94" cy="24" rx="8.5" ry="10.5"/>
+      <path d="M63 33h6v6h-6zM91 33h6v6h-6z"/>
+      <path d="M56 42Q66 36 76 42L73 80Q74 112 75 142H57Q58 112 59 80Z"/>
+      <path d="M84 42Q94 36 104 42L101 80Q102 112 103 142H85Q86 112 87 80Z"/>
+      <path d="M57 44Q48 62 52 94H57Q55 64 61 48Z"/>
+      <path d="M103 44Q112 62 108 94H103Q105 64 99 48Z"/>
+      <path d="M73 45Q84 56 89 72L84 75Q80 62 70 52Z"/>
+      <path d="M87 45Q76 56 71 72L76 75Q80 62 90 52Z"/>
+    </g>
+    <path d="M66 44V138M94 44V138" stroke="#fff3c4" stroke-width="1.2" opacity=".5"/>
+    <ellipse cx="80" cy="143" rx="32" ry="5" fill="url(#tg)"/>
+    <path d="M50 146H110L104 160H56Z" fill="url(#tg)"/>
+    <rect x="30" y="160" width="100" height="32" rx="3" fill="#2b070d" stroke="#e8c56b"/>
+    <rect x="38" y="167" width="84" height="18" rx="1" fill="none" stroke="#a87c2c"/>
+    <text x="80" y="180" text-anchor="middle" fill="#e8c56b" font-size="10" font-family="serif">2026 연지 &amp; 다인</text>
+  </svg>
+  <p class="ed">제1회 영화동아리 어워즈</p>
+  <h1>둘만의 영화 시상식</h1>
+  <p class="sub">함께 본 26편, 주인을 기다리는 트로피 20개. 심사위원은 단 두 명이에요.</p>
+  <div class="judges" id="judges"></div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:rgba(33,4,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;padding-block:8px}
+.tabs a{flex:1;text-align:center;min-height:44px;display:grid;place-items:center;border-radius:10px;color:var(--mut);text-decoration:none;font-weight:700}
+.tabs a[aria-current=page]{background:var(--vel);color:var(--gold)}
+.note{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--line);color:var(--mut);font-size:14px}
+</style>
+<nav class="tabs"><div class="wrap">
+  <a href="#vote" id="tab-vote">투표용지</a>
+  <a href="#album" id="tab-album">필름 앨범</a>
+  <a href="#ceremony" id="tab-show">시상식 무대</a>
+</div></nav>
+<div class="wrap"><p class="note" id="sys" hidden></p></div>
+
+<style>
+#vote{padding:32px 0 120px}
+.who{text-align:center;padding:30px 0}
+.who h2{font-size:clamp(26px,5vw,36px);margin-bottom:8px}
+.who .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.who .row button{width:min(200px,42vw);padding:22px 10px;border-radius:18px;border:1px solid var(--gold);background:linear-gradient(var(--vel),var(--vel2));font-family:"Nanum Myeongjo",serif;font-size:24px;font-weight:800;color:var(--gold)}
+.bhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.bhead h2{font-size:clamp(26px,5vw,38px)}
+.swap{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px}
+.grp{margin-top:34px}
+.grp h3{font-size:22px;color:var(--gold);display:flex;align-items:center;gap:12px}
+.grp h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.cat{border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(160deg,rgba(106,13,27,.55),rgba(0,0,0,.2));display:flex;flex-direction:column;gap:10px}
+.cat.ok{border-color:var(--gold)}
+.cat .n{font-size:13px;color:var(--mut)}
+.cat h4{margin:0;font-family:"Nanum Myeongjo",serif;font-size:20px;line-height:1.2}
+.cat p{margin:0;font-size:14px;color:var(--mut)}
+.choose,.cat input{width:100%;min-height:46px;border-radius:12px;border:1px dashed var(--gold2);background:rgba(0,0,0,.35);color:var(--ink);padding:10px 14px;text-align:left;font-size:16px}
+.choose{display:flex;align-items:center;gap:12px}
+.choose.has{border-style:solid;border-color:var(--gold);color:var(--gold);font-weight:700}
+.cat input.memo{border-style:solid;border-color:rgba(232,197,107,.18);min-height:42px}
+.cat input::placeholder,textarea::placeholder{color:#a88b76}
+.sealbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:linear-gradient(transparent,rgba(20,2,6,.96) 30%);padding:26px 0 14px}
+.sealbar .wrap{display:flex;align-items:center;gap:14px}
+.prog{flex:1}
+.prog span{font-size:14px;color:var(--mut)}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .4s}
+.sealed{text-align:center;padding:30px 0}
+.wax{width:120px;height:120px;margin:10px auto 20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c8283c,#6e0a18 70%);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 8px rgba(0,0,0,.15);font-family:"Nanum Myeongjo",serif;font-size:28px;color:#f3c9a0}
+.sealed h2{font-size:clamp(26px,5vw,36px)}
+.sealed>p{color:var(--mut);max-width:460px;margin:12px auto 22px}
+.code{max-width:520px;margin:22px auto 0;text-align:left;padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.3)}
+.code h4{margin:0 0 4px;font-size:16px;color:var(--gold)}
+.code p{margin:0 0 10px;color:var(--mut);font-size:14px}
+.code textarea{width:100%;min-height:84px;border-radius:10px;border:1px solid var(--gold2);background:rgba(0,0,0,.35);color:var(--ink);font:13px/1.4 ui-monospace,monospace;padding:10px;margin-bottom:10px;resize:vertical}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+</style>
+<main>
+<section id="vote" class="wrap"><div id="vote-body"></div></section>
+
+<style>
+#ceremony{padding:0 0 80px}
+.stage{position:relative;text-align:center;padding:46px 18px 70px;background:radial-gradient(ellipse 40% 70% at 50% 0,rgba(255,232,180,.3),transparent 70%),radial-gradient(ellipse 70% 30% at 50% 100%,rgba(232,197,107,.18),transparent 70%),linear-gradient(var(--vel2),var(--bg));border-bottom:1px solid var(--line);min-height:560px}
+.stage .cnt{color:var(--gold);font-weight:700}
+.stage .g{display:inline-block;margin-top:6px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mut);font-size:14px}
+.stage h2{font-size:clamp(34px,7vw,58px);margin:16px auto 10px;max-width:800px}
+.stage .d{color:var(--mut);max-width:520px;margin:0 auto}
+.env{position:relative;width:min(320px,78vw);aspect-ratio:1.6;margin:34px auto 26px;background:linear-gradient(#f2e2bb,#d4b97f);border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.env::before{content:"";position:absolute;inset:0 0 38% 0;background:linear-gradient(#e7d09d,#cbab6b);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8px 8px 0 0}
+.env .seal{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c8283c,#6e0a18 70%);display:grid;place-items:center;color:#f3c9a0;font-family:"Nanum Myeongjo",serif;font-weight:800}
+.env.shake{animation:shake 2.6s ease-in-out infinite}
+@keyframes shake{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-2deg)}95%{transform:rotate(2deg)}}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;max-width:640px;margin:30px auto 0;animation:rise .7s ease-out}
+.pk{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid var(--line);text-align:left}
+.pk .tc{width:78px;flex:none}
+.pk>div{flex:1}
+.pk small{color:var(--mut)}
+.pk strong{display:block;font-family:"Nanum Myeongjo",serif;font-size:21px;margin-top:4px;line-height:1.25}
+.pk em{display:block;font-style:normal;color:var(--mut);font-size:14px;margin-top:6px}
+.win{max-width:560px;margin:26px auto 0;padding:26px 20px;border-radius:20px;border:2px solid var(--gold);background:radial-gradient(ellipse at 50% 0,rgba(246,222,149,.28),rgba(0,0,0,.3) 70%);animation:rise .9s ease-out}
+.win>svg{width:80px;display:block;margin:0 auto 6px}
+.win .tc{width:150px;margin:0 auto 14px;--fs:18px}
+.win small{color:var(--gold);font-weight:700}
+.win strong{display:block;font-family:"Nanum Myeongjo",serif;font-size:clamp(28px,6vw,42px);color:var(--gold);margin-top:6px;line-height:1.15}
+.win em{display:block;font-style:normal;color:var(--mut);margin-top:8px}
+.stars{display:block;margin-top:6px;color:var(--gold);font-size:14px;font-weight:700}
+.win .stars{font-size:16px;margin-top:12px}
+.win .ln{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.decide{margin-top:24px}
+.decide p{color:var(--mut);margin:0 0 12px}
+.decide .row,.nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.nav{margin-top:34px}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.roll{padding-top:40px}
+.roll h3{font-size:26px;margin-bottom:6px}
+.roll ol{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:8px}
+.roll li{display:flex;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid transparent}
+.roll li button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;width:100%}
+.roll li.cur{border-color:var(--gold)}
+.roll .no{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:rgba(232,197,107,.15);color:var(--gold)}
+.roll .t{flex:1}
+.roll .t small{display:block;color:var(--mut);font-size:13px}
+.roll .t b{color:var(--gold)}
+.lock{text-align:center;padding:70px 18px}
+.lock h2{font-size:clamp(28px,6vw,40px);margin:10px 0}
+.lock>p{color:var(--mut);max-width:460px;margin:0 auto}
+.conf{position:fixed;top:-20px;width:9px;height:14px;z-index:20;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+</style>
+<section id="album" class="wrap" hidden><div id="album-body"></div><input type="file" id="upf" accept="image/*" hidden></section>
+<section id="ceremony" hidden><div id="show-body"></div></section>
+</main>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(10,1,3,.75);display:grid;place-items:end center}
+.sheet[hidden]{display:none}
+.panel{width:min(640px,100%);max-height:86vh;overflow:auto;background:linear-gradient(var(--vel2),var(--bg));border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 18px 28px}
+.panel header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.panel h3{font-size:22px}
+.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.films button{padding:5px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);font-size:13px;line-height:1.3;text-align:left;display:flex;flex-direction:column;gap:5px}
+.films button[aria-pressed=true]{background:var(--gold);color:#2a0709;font-weight:700;border-color:var(--gold)}
+.films button i{font-style:normal;color:var(--mut);font-size:12px;display:block}
+.films button[aria-pressed=true] i{color:#5a3a10}
+.films button i.rec{color:var(--gold);font-weight:700}
+.tc{position:relative;aspect-ratio:2/3;width:100%;border-radius:9px;overflow:hidden;background:var(--a,#3b0711);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:9px;box-shadow:0 8px 22px rgba(0,0,0,.45);text-align:left}
+.tc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.75))}
+.tc>*{position:relative;z-index:2}
+.tc svg.sc,.tc img{position:absolute;inset:0;width:100%;height:100%;z-index:0;object-fit:cover}
+.tc .no{position:absolute;top:8px;left:9px;font-size:10px;opacity:.85}
+.tc b{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:var(--fs,14px);line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.6);overflow-wrap:anywhere}
+.tc small{font-size:10px;opacity:.85}
+.choose .tc{width:38px;flex:none;border-radius:5px;padding:0;box-shadow:none}
+.choose .tc>*{display:none}
+.choose .tc svg.sc,.choose .tc img{display:block}
+#album{padding:32px 0 80px}
+.alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:18px;margin-top:22px}
+.alb figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.alb .tc{--fs:17px}
+.alb .acts{display:flex;gap:6px}
+.alb .acts button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.3);font-size:14px;color:var(--gold)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 40px}
+footer button{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;font-size:13px}
+</style>
+<div class="sheet" id="sheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+    <header><h3 id="sh-t">영화 고르기</h3><button class="btn" id="sh-x">닫기</button></header>
+    <div class="films" id="films"></div>
+  </div>
+</div>
+<footer>
+  <p>모든 내용은 이 브라우저에만 저장돼요. 다른 기기와는 봉투 코드로 주고받아요.</p>
+  <button id="reset">전체 초기화</button>
+</footer>
+
+<script>
+{
+const FILMS=["아바타: 불과 재","만약에 우리","시라트","직장상사 길들이기","왕과 사는 남자","프로젝트 헤일메리","살목지","슬라이드 스트럼 뮤트","매드 댄스 오피스","너바나 더 밴드","군체","와일드씽","백룸","만달로리안과 그로구","눈동자","HOPE","스파이더맨: 브랜드 뉴 데이","어떻게 해야 했을까?","인시디어스: 그들이 넘어왔다.","오디세이","오크 스트리트의 마지막 날","옵세션","입에대한앙케트","치이카와 인어섬의 비밀","폴2 데드포인트","폭설"];
+const CATS=[
+["c01","본상","최우수작품상","26편 중 최고의 영화","film"],
+["c02","본상","감독상","“이래서 감독이 중요하구나” 싶었던 영화","film"],
+["c03","본상","각본상","이야기·대사·구성까지 가장 감탄한 영화","film"],
+["c04","본상","최우수연기상","주연·조연 구분 없이 가장 인상적인 연기를 보여준 배우","text","배우 이름 (영화 제목)"],
+["c05","본상","올해의 장면상","26편을 통틀어 딱 한 장면만 남긴다면","text","영화 · 어떤 장면"],
+["c06","본상","올해의 발견상","별 기대 없이 만났다가 취향에 새로 입주한 영화·배우·감독","text","영화, 배우 또는 감독"],
+["c07","본상","눈과 귀 호강상","영상미나 음악이 가장 좋았던 영화","film"],
+["c08","망영상","최악의 작품상","둘의 시간을 가장 당당하게 빼앗은 영화","film"],
+["c09","망영상","감독님 잠깐 나와보세요상","연출 의도를 직접 듣고도 납득 못 할 것 같은 영화","film"],
+["c10","망영상","각본 탈고한 거 맞상","관객이 작가 대신 개연성을 만들어줘야 했던 영화","film"],
+["c11","망영상","최악의 조합상","배우×배역, 진지한 장면×황당한 음악 등 가장 안 맞았던 조합","text","무엇 × 무엇 (영화 제목)"],
+["c12","망영상","그 배우를 데려다가상","좋은 배우를 가장 아깝게 써버린 영화","film"],
+["c13","망영상","졸음상","먼저 잠든 사람이 직접 수상 소감을 발표하는 영화","film"],
+["c14","감정 부문","눈물샘 테러상","울었거나, 울 뻔했거나, 안 운 척한 영화","film"],
+["c15","감정 부문","심박수상","가장 소름 돋고 손에 땀이 났던 영화","film"],
+["c16","감정 부문","웃음 지분상","가장 크게 같이 웃은 영화","film"],
+["c17","특별상","심사위원 분열상","한 명은 극찬하고 한 명은 탄식한, 취향 차이 최대의 영화","film"],
+["c18","특별상","못 만들었는데 사랑해상","단점은 인정하지만 애정만큼은 철회할 수 없는 영화","film"],
+["c19","특별상","올해의 선곡상","서로 골라준 영화 중 가장 적중한 픽","film"],
+["c20","특별상","이걸 같이 봐서 다행이상","명작이든 망작이든, 함께 봤다는 사실이 가장 좋았던 영화","film"]
+].map(([id,g,n,d,k,ph])=>({id,g,n,d,k,ph}));
+const GROUPS=[...new Set(CATS.map(c=>c.g))];
+const WHO={yeonji:"연지",dain:"다인"};
+/* 별점표 데이터: {t:영화, yr:연지 별점, dr:다인 별점, yt:[연지 체크], dt:[다인 체크], yn:연지 한줄평, dn:다인 한줄평}, 체크 값은 tear, laugh, sleep, scare, love */
+const RATINGS=[];
+const TROPHY='<svg viewBox="0 0 160 200" aria-hidden="true"><g fill="#e8c56b"><ellipse cx="66" cy="24" rx="8.5" ry="10.5"/><ellipse cx="94" cy="24" rx="8.5" ry="10.5"/><path d="M63 33h6v6h-6zM91 33h6v6h-6z"/><path d="M56 42Q66 36 76 42L73 80Q74 112 75 142H57Q58 112 59 80Z"/><path d="M84 42Q94 36 104 42L101 80Q102 112 103 142H85Q86 112 87 80Z"/><path d="M57 44Q48 62 52 94H57Q55 64 61 48Z"/><path d="M103 44Q112 62 108 94H103Q105 64 99 48Z"/><path d="M73 45Q84 56 89 72L84 75Q80 62 70 52Z"/><path d="M87 45Q76 56 71 72L76 75Q80 62 90 52Z"/><ellipse cx="80" cy="143" rx="32" ry="5"/><path d="M50 146H110L104 160H56Z"/></g><rect x="30" y="160" width="100" height="32" rx="3" fill="#a87c2c"/></svg>';
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").replace(/\s+/g,"").toLowerCase();
+
+let S={};try{S=JSON.parse(localStorage.getItem("mc26")||"{}")||{}}catch(e){S={}}
+const B=S.B||{yeonji:{picks:{},sealed:false},dain:{picks:{},sealed:false}};
+const R=S.R||{};
+let idx=typeof S.idx==="number"?S.idx:-1,me=WHO[S.me]?S.me:null,PH=S.PH||{};
+let pickFor=null,lastWin="",upFor=null,resetArm=false;
+const filled=w=>CATS.filter(c=>(B[w].picks[c.id]?.v||"").trim()).length;
+function sys(t){const el=$("#sys");el.hidden=!t;el.textContent=t||""}
+function persist(){try{localStorage.setItem("mc26",JSON.stringify({B,R,idx,me,PH}));return true}catch(e){sys("브라우저 저장 공간이 부족해요. 필름 앨범에서 사진을 몇 장 지워주세요.");return false}}
+
+const RT={};RATINGS.forEach(x=>{if(x&&x.t)RT[norm(x.t)]=x});
+const TAG={tear:"c14",laugh:"c16",sleep:"c13",scare:"c15"};
+const rt=f=>RT[norm(f)];
+const has=(x,t)=>(x.yt||[]).includes(t)||(x.dt||[]).includes(t);
+const num=v=>typeof v==="number";
+const fmt=v=>num(v)?v.toFixed(1):"-";
+function cands(cid){
+  const all=Object.values(RT),both=all.filter(x=>num(x.yr)&&num(x.dr)),avg=x=>(x.yr+x.dr)/2;let out=[];
+  if(cid==="c01")out=[...both].sort((a,b)=>avg(b)-avg(a)).slice(0,3);
+  else if(cid==="c08")out=[...both].sort((a,b)=>avg(a)-avg(b)).slice(0,3);
+  else if(cid==="c17")out=both.filter(x=>x.yr!==x.dr).sort((a,b)=>Math.abs(b.yr-b.dr)-Math.abs(a.yr-a.dr)).slice(0,3);
+  else if(cid==="c18")out=both.filter(x=>avg(x)<=3&&has(x,"love"));
+  else{const tag=Object.keys(TAG).find(k=>TAG[k]===cid);if(tag)out=all.filter(x=>has(x,tag))}
+  return out.map(x=>norm(x.t));
+}
+function stars(f){const r=rt(f);return r?`<span class="stars">★ 연지 ${fmt(r.yr)} · 다인 ${fmt(r.dr)}</span>`:""}
+
+const META=[["01.02","#2a0a0c"],["01.17","#3b2a52"],["01.23","#7a4f25"],["01.31","#1f5f8a"],["02.08","#2a2622"],["03.18","#1c1640"],["03.29","#10201c"],["04.12","#1f2b3a"],["04.25","#6e1b59"],["05.24","#141414"],["","#18261a"],["","#5a2d0c"],["06.07","#8a7a2a"],["06.07","#2d2a26"],["07.11","#1d3a3a"],["","#0f2a1f"],["","#1b2a6b"],["","#3a3550"],["08.20","#120d1c"],["","#0d3557"],["08.29","#4a3b2a"],["09.07","#300a1a"],["10.08","#1e1e24"],["","#e58fb1"],["11.14","#2a7fc1"],["11.21","#4f6d8a"]];
+const L="#fbf0dc";
+const fig=(x,y,p="s",s=1,r=0,c=L)=>{const P={s:"M0 9L-6 15M0 9L6 15M0 20L-5 30M0 20L5 30",u:"M0 9L-7 2M0 9L7 2M0 20L-5 30M0 20L5 30",w:"M0 9L-6 15M0 9L7 2M0 20L-5 30M0 20L5 30",r:"M0 9L-7 6M0 9L6 14M0 20L-7 28M0 20L6 29",k:"M0 9L-6 15M0 9L6 15M0 20L7 21L7 30M0 20L-4 22L-4 30",h:"M0 9L-5 3L-1 -1M0 9L6 15M0 20L-5 30M0 20L5 30"};return `<g transform='translate(${x} ${y}) rotate(${r}) scale(${s})' stroke='${c}' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle r='5'/><path d='M0 5V20${P[p]}'/></g>`};
+const dots=(a,c,r=1.4)=>a.map(([x,y])=>`<circle cx='${x}' cy='${y}' r='${r}' fill='${c}'/>`).join("");
+const fl=(x,y)=>`<path d='M${x} ${y}c-7-6-4-14 1-19c0 6 4 6 5 2c5 6 4 13-6 17z' fill='#ff8a3d' opacity='.85'/>`;
+const nt=(x,y)=>`<text x='${x}' y='${y}' font-size='11' fill='${L}'>♪</text>`;
+const star=(x,y)=>`<text x='${x}' y='${y}' font-size='9' fill='#ffd27a'>✦</text>`;
+const SC=[
+fl(14,100)+fl(40,96)+fl(66,101)+fl(88,97)+dots([[12,22],[30,38],[72,16],[86,42],[55,26],[42,58],[80,66],[20,70]],"#ff8a3d")+dots([[24,14],[64,44],[90,24]],"#777",1.6)+fig(30,46,"s",.9)+fig(48,46,"s",.9)+fig(64,61,"s",.55),
+`<path d='M0 92H100' stroke='#6b5a88' stroke-width='2'/><rect x='10' y='50' width='80' height='36' rx='7' fill='#e0a33a'/><rect x='18' y='57' width='28' height='15' rx='3' fill='#2a1d3a'/><rect x='52' y='57' width='28' height='15' rx='3' fill='#2a1d3a'/><circle cx='29' cy='65' r='4.5' fill='none' stroke='${L}' stroke-width='1.8'/><circle cx='39' cy='65' r='4.5' fill='none' stroke='${L}' stroke-width='1.8'/><circle cx='28' cy='88' r='5' fill='#1a1226'/><circle cx='72' cy='88' r='5' fill='#1a1226'/><path d='M35 40c-3-6-11-2-7 4l7 7 7-7c4-6-4-10-7-4z' fill='#ff8fa3'/>`+dots([[15,15],[80,20],[60,10]],"#f6e7b0",1),
+`<path d='M0 85q25-14 50-4t50-6V150H0z' fill='#c48a45'/><rect x='66' y='40' width='16' height='38' rx='2' fill='#2b1a0e'/><circle cx='74' cy='50' r='4' fill='none' stroke='#e2b56c' stroke-width='1.5'/><circle cx='74' cy='66' r='6' fill='none' stroke='#e2b56c' stroke-width='1.5'/><circle cx='84' cy='14' r='7' fill='#f2c46b'/>`+nt(56,34)+nt(86,30)+nt(64,22)+fig(32,52,"h",.95),
+`<path d='M0 96q25-4 50 0t50 0V150H0z' fill='#164a6b'/><ellipse cx='50' cy='90' rx='38' ry='9' fill='#e2c27a'/><path d='M74 88q-2-26 4-38' stroke='#6b4a2a' stroke-width='3' fill='none'/><path d='M78 50q-12-4-18 4M78 50q10-8 18-2M78 50q-4-10-12-12M78 50q8 2 12 10' stroke='#3f8f4f' stroke-width='3' fill='none' stroke-linecap='round'/>`+fig(42,84,"s",.8,90)+`<path d='M35 85l-3 5' stroke='#e23b3b' stroke-width='2'/>`+fig(58,56,"u",.8),
+`<path d='M0 70l20-22 16 14 22-26 24 22 18-10V150H0z' fill='#3e3a33'/><rect x='30' y='80' width='40' height='18' fill='#5a4a3a'/><path d='M22 82q28-14 56 0l-4-6q-24-10-48 0z' fill='#1a1714' stroke='#b23a2e' stroke-width='1'/><circle cx='82' cy='18' r='6' fill='#f2e2bb' opacity='.85'/>`+fig(36,52,"s",.75)+`<ellipse cx='36' cy='47.5' rx='8' ry='1.6' fill='${L}'/><rect x='33' y='42' width='6' height='5.5' fill='${L}'/>`+fig(60,52,"w",.75),
+dots([[10,12],[25,30],[88,50],[70,12],[15,62],[92,80],[50,8],[35,72]],"#fff",1)+`<circle cx='78' cy='24' r='9' fill='#3c8dd6'/><path d='M72 22q4-4 8 0t6 2' stroke='#6fcf73' stroke-width='2' fill='none'/><circle cx='40' cy='45' r='9' fill='none' stroke='${L}' stroke-width='1.6'/>`+fig(40,45,"u",1)+`<path d='M40 76q10 10 30 6' stroke='#f2994a' stroke-width='1.5' fill='none' stroke-dasharray='2 3'/>`,
+`<rect y='66' width='100' height='84' fill='#06100e'/><path d='M0 74q12-3 25 0t25 0 25 0 25 0M0 84q12-3 25 0t25 0 25 0 25 0' stroke='#1f3a34' stroke-width='1.5' fill='none'/><circle cx='56' cy='92' r='1.8' fill='#e6f06a'/><circle cx='64' cy='92' r='1.8' fill='#e6f06a'/><path d='M74 66l4-22M74 66h8M82 66l-4-22' stroke='${L}' stroke-width='1.6'/><rect x='72' y='36' width='12' height='9' rx='1.5' fill='${L}'/>`+fig(42,42,"s",.8),
+`<circle cx='62' cy='78' r='13' fill='#c98b3c'/><circle cx='62' cy='62' r='10' fill='#c98b3c'/><circle cx='62' cy='70' r='3.5' fill='#3a2510'/><rect x='59' y='28' width='6' height='30' fill='#6b4a2a'/><path d='M60 32l3 6-3 6 3 6' stroke='${L}' stroke-width='1' fill='none'/>`+fig(32,60,"k",.85)+nt(80,32)+nt(18,34),
+`<rect x='70' y='80' width='24' height='4' fill='#d9c7d2'/><rect x='72' y='72' width='18' height='8' fill='#f2e9ee'/><path d='M44 68l-12 22h36l-12-22z' fill='#e23b3b'/>`+fig(50,48,"u",1)+`<circle cx='63' cy='40' r='2.5' fill='#ff7ac2'/>`,
+`<path d='M78 8V100' stroke='#cfcfcf' stroke-width='2'/><ellipse cx='78' cy='40' rx='8' ry='4' fill='#cfcfcf'/><path d='M74 100l4-50 4 50z' fill='#3a3a3a'/><circle cx='28' cy='24' r='9' fill='none' stroke='#e8c56b' stroke-width='1.6'/><path d='M28 24V18M28 24l4 3' stroke='#e8c56b' stroke-width='1.6'/>`+fig(24,60,"w",.85)+fig(46,60,"s",.85)+`<path d='M40 74l12-8' stroke='#e2b56c' stroke-width='3'/>`,
+`<rect x='52' y='30' width='32' height='80' fill='#2c3a2e'/>`+dots([[58,40],[66,40],[74,40],[58,52],[66,52],[78,52],[58,64],[70,64],[62,76],[74,76]],"#d9e3a3",1.5)+fig(68,12,"u",.6)+dots([[8,100],[16,98],[24,102],[32,99],[40,101],[12,92],[22,90],[30,93],[44,94],[38,88],[6,108],[18,108],[30,108],[42,108],[50,104]],"#5f8a4a",3.2),
+`<path d='M50 14L90 82H10z' fill='none' stroke='#f28c28' stroke-width='3'/><rect y='86' width='100' height='8' fill='#3a1d08'/>`+fig(32,62,"u",.8)+fig(50,62,"w",.8)+fig(68,62,"u",.8)+star(12,30)+star(82,24),
+`<path d='M10 0V150M24 0V150M38 0V150M52 0V150M66 0V150M80 0V150M94 0V150' stroke='#a39440' stroke-width='1'/><rect x='30' y='8' width='40' height='5' fill='#fff8c4'/><rect x='62' y='40' width='22' height='52' fill='#2a250c'/>`+fig(40,62,"r",.85),
+`<circle cx='20' cy='20' r='7' fill='#b9a37a'/><circle cx='34' cy='14' r='3.5' fill='#8a7a5a'/><path d='M0 96q30-10 60-2t40 0V150H0z' fill='#5a4a35'/><path d='M60 34h26l6 6-6 6H60l-6-6z' fill='#8c8c8c'/>`+fig(36,50,"u",.85)+`<path d='M33 74l3 8 3-8' fill='#ff8a3d'/>`+fig(58,78,"s",.45),
+`<path d='M14 34q36-26 72 0q-36 26-72 0z' fill='#0e2424' stroke='#8fd0c4' stroke-width='1.5'/><circle cx='50' cy='34' r='9' fill='#8fd0c4' opacity='.45'/><circle cx='50' cy='34' r='4' fill='#0e2424'/>`+fig(38,64,"s",.85)+fig(62,64,"s",.85,0,"rgba(251,240,220,.35)"),
+`<rect y='92' width='100' height='58' fill='#0a2016'/><path d='M44 92q4-58 28-60q22 2 22 60z' fill='#04120b'/><circle cx='74' cy='50' r='2.5' fill='#9be37a'/><rect x='6' y='84' width='34' height='3' fill='#6b4a2a'/>`+fig(12,70,"s",.45)+fig(22,70,"u",.45)+fig(32,70,"s",.45),
+`<rect y='60' width='18' height='90' fill='#111b47'/><rect x='70' y='40' width='30' height='110' fill='#111b47'/><rect x='22' y='80' width='20' height='70' fill='#16235a'/><circle cx='82' cy='18' r='7' fill='#f2e2bb'/><path d='M74 40L48 52' stroke='${L}' stroke-width='1'/>`+fig(44,58,"w",.85,-20)+dots([[76,52],[86,60],[76,72],[90,84]],"#f5d76e",1.3),
+`<path d='M30 60l25-20 25 20v36H30z' fill='#2a2640'/><rect x='38' y='68' width='12' height='10' fill='#f5d76e'/><rect x='60' y='68' width='12' height='10' fill='#1a1730'/>`+fig(16,76,"s",.65)+`<rect x='19' y='80' width='7' height='5' rx='1' fill='${L}'/>`+dots([[80,16],[60,10],[20,24]],"#b7a6e0",1),
+`<rect x='56' y='34' width='28' height='58' fill='#1e1428'/><path d='M60 36l22-4v62l-22-4z' fill='#b3202a'/><circle cx='58' cy='58' r='1.4' fill='#ff4040'/><circle cx='58' cy='63' r='1.4' fill='#ff4040'/>`+fig(24,62,"s",.9)+fig(40,74,"s",.55),
+`<path d='M0 88q12-6 25 0t25 0 25 0 25 0V150H0z' fill='#0a2a45'/><path d='M26 84h44l-8 10H34z' fill='#6b4a2a'/><path d='M48 84V44' stroke='${L}' stroke-width='1.6'/><path d='M49 46q16 14 0 32z' fill='#e8dcc0'/><path d='M84 96q2-30-8-40q-6-6-2 4q8 14 2 36' fill='#2a6f8f'/>`+fig(36,66,"u",.6),
+`<circle cx='80' cy='18' r='10' fill='#d9a35b' opacity='.7'/><circle cx='20' cy='28' r='4' fill='#b7a6e0'/><path d='M14 84h72l-14 22H28z' fill='#6b5236'/><path d='M22 84V70l8-7 8 7v14z' fill='#2e2418'/><path d='M60 84V68l9-8 9 8v16z' fill='#2e2418'/>`+fig(42,70,"s",.45)+fig(50,70,"u",.45)+fig(46,75,"s",.3),
+`<path d='M70 100V40' stroke='#3a1a26' stroke-width='5'/><path d='M70 42q-20 6-26 40M70 42q-8 10-12 42M70 42q8 12 10 40M70 42q20 6 24 38M70 42q-28 0-34 30' stroke='#c2185b' stroke-width='1.6' fill='none'/>`+fig(26,66,"k",.8)+star(18,48)+star(36,40)+star(26,30),
+`<rect x='10' y='72' width='12' height='18' rx='5' fill='#55556a'/><rect x='70' y='68' width='14' height='22' rx='6' fill='#55556a'/><rect x='86' y='76' width='10' height='14' rx='4' fill='#44445a'/><rect y='90' width='100' height='60' fill='#15151b'/>`+fig(30,72,"s",.6)+fig(42,72,"u",.6)+fig(54,72,"s",.6)+`<g opacity='.55' stroke-dasharray='2 2'>${fig(66,72,"s",.6)}</g>`,
+`<path d='M0 96q25-4 50 0t50 0V150H0z' fill='#7fc4e0'/><ellipse cx='74' cy='88' rx='18' ry='6' fill='#f6e3a8'/><path d='M78 86q-2-16 2-22' stroke='#8a6a3a' stroke-width='2' fill='none'/><path d='M80 64q-8-2-12 3M80 64q7-5 12-1' stroke='#4f9f5f' stroke-width='2' fill='none'/><g transform='rotate(-6 28 31)'><rect x='14' y='20' width='28' height='22' rx='2' fill='#fff8ee'/><text x='18' y='35' font-size='10' fill='#c2185b'>×100</text></g><path d='M22 92h28l-5 7H27z' fill='#8a5a2a'/>`+fig(30,74,"u",.55,0,"#5a2a3a")+fig(42,74,"s",.55,0,"#5a2a3a"),
+`<path d='M60 20L100 10V150H52z' fill='#3a4a5a'/><path d='M0 70q10-6 20 0t20 0M10 40q8-5 16 0' stroke='#fff' stroke-width='3' fill='none' opacity='.6'/>`+fig(56,28,"u",.75)+`<path d='M61 25L68 18' stroke='${L}' stroke-width='1'/>`,
+`<rect y='96' width='100' height='54' fill='#e8f0f6'/><rect x='54' y='62' width='36' height='34' fill='#2f4256'/><path d='M50 64l22-14 22 14z' fill='#e8f0f6'/><rect x='60' y='70' width='24' height='6' fill='#f2e2bb'/><path d='M14 98q8-8 16 0z' fill='#c9d6e2'/><text x='19' y='91' font-size='9' fill='#2f4256'>?</text>`+fig(36,75,"s",.7)+`<rect x='32' y='68' width='8' height='3' fill='#1f2b3a'/>`+fig(46,75,"w",.7)+dots([[10,12],[28,30],[46,8],[64,24],[82,14],[92,40],[12,56],[38,48],[70,44],[20,80]],"#fff",1.5)
+];
+const okImg=s=>typeof s==="string"&&/^data:image\/(jpeg|png|webp);base64,/.test(s);
+function poster(i){
+  const [d,a]=META[i],no=`<span class="no">No.${String(i+1).padStart(2,"0")}</span>`,tx=`<b>${esc(FILMS[i])}</b><small>${d?"2026."+d:"2026"}</small>`;
+  return okImg(PH[i])?`<div class="tc"><img src="${PH[i]}" alt="">${no}${tx}</div>`:`<div class="tc" style="--a:${a}"><svg class="sc" viewBox="0 0 100 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SC[i]}</svg>${no}${tx}</div>`;
+}
+const posterOf=v=>{const i=FILMS.findIndex(f=>norm(f)===norm(v));return i<0?"":poster(i)};
+const chooseInner=v=>`${posterOf(v)}<span>${esc(v)}</span>`;
+
+/* 봉투 코드 */
+const enc=o=>"MC26:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+function myCode(){return enc({who:me,picks:B[me].picks})}
+function receive(txt){
+  try{
+    const o=JSON.parse(decodeURIComponent(escape(atob(String(txt).trim().replace(/^MC26:/,"").replace(/\s+/g,"")))));
+    if(!o||!WHO[o.who]||typeof o.picks!=="object")throw 0;
+    const picks={};CATS.forEach(c=>{const p=o.picks[c.id];if(p&&typeof p==="object")picks[c.id]={v:String(p.v||"").slice(0,200),note:String(p.note||"").slice(0,300)}});
+    B[o.who]={picks,sealed:true};persist();renderAll();sys(`${WHO[o.who]}의 봉투를 받았어요.`);
+  }catch(e){sys("봉투 코드를 읽지 못했어요. 코드를 처음부터 끝까지 다 복사했는지 확인해 주세요.")}
+}
+const recvBox=w=>`<div class="code"><h4>${WHO[w]}의 봉투 받기</h4><p>${WHO[w]}가 다른 기기에서 투표했다면, 보내준 봉투 코드를 여기에 붙여넣으세요.</p><textarea id="incode" placeholder="MC26:..." aria-label="봉투 코드"></textarea><div class="btns"><button class="btn gold" id="recv">봉투 받기</button></div></div>`;
+
+function renderJudges(){
+  $("#judges").innerHTML=Object.keys(WHO).map(w=>{
+    const s=B[w].sealed?"봉투 봉인 완료":`작성 중 · ${filled(w)}/20`;
+    return `<div class="jp ${B[w].sealed?"done":""}"><b>${WHO[w][0]}</b><div>${WHO[w]}${w===me?" (나)":""}<small>${s}</small></div></div>`;
+  }).join("");
+}
+
+function renderVote(){
+  const el=$("#vote-body");
+  if(!me){
+    el.innerHTML=`<div class="who"><h2>어느 심사위원이세요?</h2><p class="muted">고른 이름의 투표용지가 열려요. 상대 투표용지는 보이지 않아요.</p><div class="row">${Object.keys(WHO).map(w=>`<button data-me="${w}">${WHO[w]}</button>`).join("")}</div></div>`;
+    return;
+  }
+  const other=me==="yeonji"?"dain":"yeonji";
+  if(B[me].sealed){
+    el.innerHTML=`<div class="sealed"><div class="wax">26</div><h2>${WHO[me]}의 봉투가 봉인됐어요</h2><p>${B[other].sealed?"두 봉투가 모두 모였어요. 시상식 무대로 가볼까요?":`20개 부문 중 ${filled(me)}개에 투표했어요. 이제 ${WHO[other]} 차례예요.`}</p>
+    <div class="btns">${B[other].sealed?'<a class="btn gold" href="#ceremony" style="text-decoration:none;display:inline-grid;place-items:center">시상식 무대로</a>':`<button class="btn gold" data-me="${other}">이 기기에서 ${WHO[other]} 투표하기</button>`}${idx<0?'<button class="btn" id="unseal">봉인 풀고 고치기</button>':""}</div>
+    <div class="code"><h4>다른 기기로 봉투 보내기</h4><p>시상식을 ${WHO[other]}의 기기에서 연다면, 이 코드를 복사해서 카톡 등으로 보내주세요.</p><textarea readonly id="mycode" aria-label="내 봉투 코드">${esc(myCode())}</textarea><div class="btns"><button class="btn" id="copy">봉투 코드 복사</button></div></div>
+    ${B[other].sealed?"":recvBox(other)}</div>`;
+    return;
+  }
+  el.innerHTML=`<div class="bhead"><div><p class="ed" style="margin:0 0 6px">공식 투표용지</p><h2>${WHO[me]}의 투표용지</h2></div><button class="swap" data-me="${other}">${WHO[other]}이에요</button></div>
+  <p class="muted" style="margin:6px 0 0">고르는 대로 이 브라우저에 저장돼요. 다 고르면 아래에서 봉투를 봉인하세요.</p>
+  ${GROUPS.map(g=>`<div class="grp"><h3>${g}</h3><div class="cards">${CATS.filter(c=>c.g===g).map(card).join("")}</div></div>`).join("")}
+  <div class="sealbar"><div class="wrap"><div class="prog"><span id="pt"></span><div class="bar"><i id="pb"></i></div></div><button class="btn gold" id="seal">봉투 봉인하기</button></div></div>`;
+  progress();
+}
+function card(c){
+  const p=B[me].picks[c.id]||{};const n=CATS.indexOf(c)+1;
+  const main=c.k==="film"
+    ?`<button class="choose ${p.v?"has":""}" data-pick="${c.id}">${p.v?chooseInner(p.v):"영화 고르기"}</button>`
+    :`<input data-txt="${c.id}" placeholder="${esc(c.ph)}" value="${esc(p.v)}" aria-label="${esc(c.n)}">`;
+  return `<div class="cat ${p.v?"ok":""}" id="card-${c.id}"><span class="n">${n} / 20</span><h4>${esc(c.n)}</h4><p>${esc(c.d)}</p>${main}<input class="memo" data-memo="${c.id}" placeholder="수상 이유 한마디 (선택)" value="${esc(p.note)}" aria-label="${esc(c.n)} 한마디"></div>`;
+}
+function progress(){
+  const n=filled(me);
+  const pt=$("#pt");if(pt)pt.textContent=`${n}/20 부문 작성${n<20?" · 빈 부문은 기권 처리돼요":" · 완벽해요"}`;
+  const pb=$("#pb");if(pb)pb.style.width=n/20*100+"%";
+  renderJudges();
+}
+function setPick(cid,patch){
+  B[me].picks[cid]={...(B[me].picks[cid]||{}),...patch};
+  const cd=$("#card-"+cid);if(cd)cd.classList.toggle("ok",!!(B[me].picks[cid].v||"").trim());
+  persist();progress();
+}
+
+function openPicker(cid){
+  pickFor=cid;const c=CATS.find(x=>x.id===cid);const cur=B[me].picks[cid]?.v;
+  $("#sh-t").textContent=c.n;
+  const cs=cands(cid),isC=f=>cs.includes(norm(f));
+  const order=FILMS.map((f,i)=>[f,i]).sort((a,b)=>isC(b[0])-isC(a[0])||a[1]-b[1]);
+  $("#films").innerHTML=order.map(([f,i])=>{const r=rt(f);const mv=r&&(me==="yeonji"?r.yr:r.dr);return `<button data-film="${i}" aria-pressed="${f===cur}" aria-label="${esc(f)}">${poster(i)}${isC(f)?'<i class="rec">별점표 추천 후보</i>':""}${num(mv)?`<i>내 별점 ★${fmt(mv)}</i>`:""}</button>`}).join("");
+  $("#sheet").hidden=false;$("#films button").focus();
+}
+function closePicker(){$("#sheet").hidden=true;const b=document.querySelector(`[data-pick="${pickFor}"]`);if(b)b.focus();pickFor=null}
+
+function renderShow(){
+  const el=$("#show-body");
+  if(!(B.yeonji.sealed&&B.dain.sealed)){
+    const wait=Object.keys(WHO).filter(w=>!B[w].sealed);
+    el.innerHTML=`<div class="lock"><div class="wax">?</div><h2>무대 뒤 준비 중</h2><p>${wait.map(w=>WHO[w]).join(", ")}의 봉투가 아직 도착하지 않았어요. 두 봉투가 모두 봉인되면 커튼이 올라가요.</p>${wait.length===1?recvBox(wait[0]):""}</div>`;return;
+  }
+  let stage;
+  if(idx<0){
+    stage=`<p class="cnt">레드카펫 입장 완료</p><h2>지금부터 시상식을 시작합니다</h2><p class="d">20개 부문, 20개의 봉투. 한 부문씩 함께 열어봐요.</p><div class="nav"><button class="btn gold" data-go="0">시상식 시작</button></div>`;
+  }else if(idx>=CATS.length){
+    stage=`<p class="cnt">폐막</p><h2>모든 트로피가 주인을 찾았어요</h2><p class="d">올해도 같이 봐줘서 고마워요. 내년 시상식에서 만나요.</p><div class="nav"><button class="btn" data-go="${CATS.length-1}">마지막 부문 다시 보기</button><button class="btn" data-go="0">처음부터 다시 보기</button></div>`;
+  }else{
+    const c=CATS[idx],r=R[c.id]||{};
+    const a=B.yeonji.picks[c.id]||{},b=B.dain.picks[c.id]||{};
+    let body;
+    if(!r.opened){
+      body=`<div class="env shake"><div class="seal">${idx+1}</div></div><button class="btn gold" data-open="${c.id}">봉투 열기</button>`;
+    }else{
+      const pk=(w,p)=>`<div class="pk">${p.v?posterOf(p.v):""}<div><small>${WHO[w]}의 선택</small><strong>${p.v?esc(p.v):"기권"}</strong>${p.note?`<em>“${esc(p.note)}”</em>`:""}${p.v?stars(p.v):""}</div></div>`;
+      body=`<div class="picks">${pk("yeonji",a)}${pk("dain",b)}</div>`;
+      if(r.winner){
+        const x=rt(r.winner);
+        body+=`<div class="win">${posterOf(r.winner)||TROPHY}<small>${r.unan?"만장일치 수상":r.joint?"공동 수상":"수상"}</small><strong>${esc(r.winner)}</strong><em>${esc(c.n)}</em>${x?stars(r.winner)+(x.yn?`<span class="ln">연지: “${esc(x.yn)}”</span>`:"")+(x.dn?`<span class="ln">다인: “${esc(x.dn)}”</span>`:""):""}</div>`;
+      }else{
+        body+=`<div class="decide"><p>심사위원 의견이 갈렸어요. 토론 후 결정해 주세요.</p><div class="row">${a.v?`<button class="btn" data-win="a">${esc(a.v)}</button>`:""}${b.v?`<button class="btn" data-win="b">${esc(b.v)}</button>`:""}${a.v&&b.v?'<button class="btn gold" data-win="j">공동 수상</button>':""}</div></div>`;
+      }
+    }
+    stage=`<p class="cnt">부문 ${idx+1} / 20</p><span class="g">${esc(c.g)}</span><h2>${esc(c.n)}</h2><p class="d">${esc(c.d)}</p>${body}<div class="nav"><button class="btn" data-go="${idx-1}" ${idx<=0?"disabled":""}>이전 부문</button><button class="btn ${r.winner?"gold":""}" data-go="${idx+1}">${idx===CATS.length-1?"폐막하기":"다음 부문"}</button></div>`;
+  }
+  el.innerHTML=`<div class="stage">${stage}</div><div class="wrap roll"><h3>명예의 전당</h3><p class="muted" style="margin:0">부문을 누르면 그 무대로 이동해요.</p><ol>${CATS.map((c,i)=>{const w=R[c.id]?.winner;return `<li class="${i===idx?"cur":""}"><button data-go="${i}"><span class="no">${i+1}</span><span class="t"><small>${esc(c.g)} · ${esc(c.n)}</small>${w?`<b>${esc(w)}</b>`:'<span class="muted">발표 전</span>'}</span></button></li>`}).join("")}</ol></div>`;
+}
+function renderAlbum(){
+  $("#album-body").innerHTML=`<div class="bhead"><div><p class="ed" style="margin:0 0 6px">2026 상영작 26편</p><h2>필름 앨범</h2></div></div><p class="muted" style="margin:6px 0 0">영화마다 그날 찍은 사진을 올려보세요. 티켓, 팝콘, 영화관 앞 사진 모두 좋아요. 올린 사진은 투표용지와 시상식 무대에도 나와요. 사진은 이 브라우저에만 저장돼요.</p><div class="alb">${FILMS.map((f,i)=>`<figure>${poster(i)}<div class="acts"><button data-up="${i}">${PH[i]?"사진 바꾸기":"사진 올리기"}</button>${PH[i]?`<button data-rm="${i}">지우기</button>`:""}</div></figure>`).join("")}</div>`;
+}
+async function shrink(f){
+  const bm=await createImageBitmap(f);const s=Math.min(1,700/Math.max(bm.width,bm.height));
+  const c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);
+  c.getContext("2d").drawImage(bm,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.78);
+}
+
+function setIdx(n){idx=Math.max(-1,Math.min(CATS.length,n));persist();renderShow();checkWin();window.scrollTo({top:$("#ceremony").offsetTop-60,behavior:"smooth"})}
+function writeResult(cid,data){R[cid]={cid,...data};persist();renderShow();checkWin()}
+function openEnv(cid){
+  const a=B.yeonji.picks[cid]?.v,b=B.dain.picks[cid]?.v;
+  const unan=!!a&&norm(a)===norm(b);
+  const only=!unan&&(!a||!b)?(a||b||""):"";
+  writeResult(cid,{opened:true,winner:unan?a:only,unan,joint:false});
+}
+function decide(k){
+  const c=CATS[idx];const a=B.yeonji.picks[c.id]?.v||"",b=B.dain.picks[c.id]?.v||"";
+  writeResult(c.id,{opened:true,winner:k==="a"?a:k==="b"?b:`${a} & ${b}`,unan:false,joint:k==="j"});
+}
+function confetti(){
+  const cs=["#e8c56b","#f6de95","#fbf0dc","#c8283c"];
+  for(let i=0;i<70;i++){const d=document.createElement("i");d.className="conf";d.style.left=Math.random()*100+"vw";d.style.background=cs[i%4];d.style.animationDuration=2+Math.random()*2+"s";d.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}
+}
+function checkWin(){
+  const c=CATS[idx];if(!c)return;const w=R[c.id]?.winner;const key=c.id+"|"+w;
+  if(w&&key!==lastWin){lastWin=key;confetti()}else if(!w)lastWin="";
+}
+
+function route(){
+  const h=location.hash==="#ceremony"?"show":location.hash==="#album"?"album":"vote";
+  $("#vote").hidden=h!=="vote";$("#ceremony").hidden=h!=="show";$("#album").hidden=h!=="album";
+  ["vote","album","show"].forEach(k=>$("#tab-"+k).removeAttribute("aria-current"));
+  $("#tab-"+h).setAttribute("aria-current","page");
+}
+function renderAll(){renderJudges();renderVote();renderShow();renderAlbum()}
+
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.id!=="reset"&&resetArm){resetArm=false;$("#reset").textContent="전체 초기화"}
+  if(t.dataset.me){me=t.dataset.me;persist();renderAll();location.hash="#vote";window.scrollTo({top:$("#vote").offsetTop-60});return}
+  if(t.dataset.pick){openPicker(t.dataset.pick);return}
+  if(t.dataset.film){const f=FILMS[+t.dataset.film];const cid=pickFor;setPick(cid,{v:f});const b=document.querySelector(`[data-pick="${cid}"]`);if(b){b.innerHTML=chooseInner(f);b.classList.add("has")}closePicker();return}
+  if(t.id==="sh-x"){closePicker();return}
+  if(t.id==="seal"){B[me].sealed=true;persist();renderAll();window.scrollTo({top:$("#vote").offsetTop-60,behavior:"smooth"});return}
+  if(t.id==="unseal"){B[me].sealed=false;persist();renderAll();return}
+  if(t.id==="copy"){const ta=$("#mycode");try{await navigator.clipboard.writeText(ta.value);sys("봉투 코드를 복사했어요.")}catch(err){ta.select();sys("코드를 길게 눌러 전체 선택 후 복사해 주세요.")}return}
+  if(t.id==="recv"){receive($("#incode").value);return}
+  if(t.dataset.go!==undefined){setIdx(+t.dataset.go);return}
+  if(t.dataset.open){openEnv(t.dataset.open);return}
+  if(t.dataset.win){decide(t.dataset.win);return}
+  if(t.dataset.up!==undefined){upFor=+t.dataset.up;$("#upf").click();return}
+  if(t.dataset.rm!==undefined){delete PH[+t.dataset.rm];persist();renderAll();return}
+  if(t.id==="reset"){
+    if(!resetArm){resetArm=true;t.textContent="정말 지울까요? 한 번 더 누르면 모두 지워져요";return}
+    try{localStorage.removeItem("mc26")}catch(err){}location.hash="";location.reload();return;
+  }
+});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.txt)setPick(t.dataset.txt,{v:t.value});
+  else if(t.dataset.memo)setPick(t.dataset.memo,{note:t.value});
+});
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closePicker()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#sheet").hidden)closePicker()});
+window.addEventListener("hashchange",route);
+$("#upf").addEventListener("change",async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value="";const i=upFor;
+  if(!f||i==null)return;
+  sys("사진을 넣는 중…");
+  try{const old=PH[i];PH[i]=await shrink(f);if(persist()){sys("");renderAll()}else{if(old)PH[i]=old;else delete PH[i]}}
+  catch(err){sys("이 사진은 열 수 없어요. JPG나 PNG 사진으로 다시 시도해 주세요.")}
+});
+route();renderAll();
+}
+</script>
+</body>
+</html>
