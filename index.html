@@ -307,6 +307,8 @@ const CATS=[
 ["c20","특별상","이걸 같이 봐서 다행이상","명작이든 망작이든, 함께 봤다는 사실이 가장 좋았던 영화","film"]
 ].map(([id,g,n,d,k,ph])=>({id,g,n,d,k,ph}));
 const GROUPS=[...new Set(CATS.map(c=>c.g))];
+const ORDER=["c13","c12","c11","c10","c09","c08","c16","c15","c14","c17","c18","c19","c06","c07","c05","c03","c04","c02","c01","c20"];
+const SHOW=ORDER.map(id=>CATS.find(c=>c.id===id));
 const WHO={yeonji:"연지",dain:"다인"};
 /* 별점표 데이터: {t:영화, yr:연지 별점, dr:다인 별점, yt:[연지 체크], dt:[다인 체크], yn:연지 한줄평, dn:다인 한줄평}, 체크 값은 tear, laugh, sleep, scare, love */
 const RATINGS=[];
@@ -466,7 +468,7 @@ function renderShow(){
   }else if(idx>=CATS.length){
     stage=`<p class="cnt">CLOSING</p><h2>모든 트로피가 주인을 찾았어요</h2><p class="d">올해도 같이 봐줘서 고마워요. 내년 시상식에서 만나요.</p><div class="nav"><button class="btn" data-go="${CATS.length-1}">마지막 부문 다시 보기</button><button class="btn" data-go="0">처음부터 다시 보기</button></div>`;
   }else{
-    const c=CATS[idx],r=R[c.id]||{};
+    const c=SHOW[idx],r=R[c.id]||{};
     const a=B.yeonji.picks[c.id]||{},b=B.dain.picks[c.id]||{};
     let body;
     if(!r.opened){
@@ -483,7 +485,7 @@ function renderShow(){
     }
     stage=`<p class="cnt">CATEGORY ${String(idx+1).padStart(2,"0")} / 20</p><span class="g">${esc(c.g)}</span><h2>${esc(c.n)}</h2><p class="d">${esc(c.d)}</p>${body}<div class="nav"><button class="btn" data-go="${idx-1}" ${idx<=0?"disabled":""}>이전 부문</button><button class="btn ${r.winner?"gold":""}" data-go="${idx+1}">${idx===CATS.length-1?"폐막하기":"다음 부문"}</button></div><div class="nav" style="margin-top:6px"><button class="snd" id="snd">${SOUND?"빵빠레 소리 켜짐":"빵빠레 소리 꺼짐"}</button></div>`;
   }
-  el.innerHTML=`<div class="stage">${stage}</div><div class="wrap roll"><h3>명예의 전당</h3><p class="muted" style="margin:0">부문을 누르면 그 무대로 이동해요.</p><ol>${CATS.map((c,i)=>{const w=R[c.id]?.winner;return `<li class="${i===idx?"now":""}"><button data-go="${i}"><span class="no en" style="letter-spacing:0">${i+1}</span><span class="t"><small>${esc(c.g)} · ${esc(c.n)}</small>${w?`<b>${esc(w)}</b>`:'<span class="muted">발표 전</span>'}</span></button></li>`}).join("")}</ol></div>`;
+  el.innerHTML=`<div class="stage">${stage}</div><div class="wrap roll"><h3>명예의 전당</h3><p class="muted" style="margin:0">부문을 누르면 그 무대로 이동해요.</p><ol>${SHOW.map((c,i)=>{const w=R[c.id]?.winner;return `<li class="${i===idx?"now":""}"><button data-go="${i}"><span class="no en" style="letter-spacing:0">${i+1}</span><span class="t"><small>${esc(c.g)} · ${esc(c.n)}</small>${w?`<b>${esc(w)}</b>`:'<span class="muted">발표 전</span>'}</span></button></li>`}).join("")}</ol></div>`;
 }
 function renderAlbum(){
   $("#album-body").innerHTML=`<div class="bhead"><div><p class="ed" style="margin:0 0 6px">2026 상영작 26편</p><h2>필름 앨범</h2></div></div><p class="muted" style="margin:6px 0 0">영화마다 그날 찍은 사진을 올려보세요. 티켓, 팝콘, 영화관 앞 사진 모두 좋아요. 올린 사진은 투표용지와 시상식 무대에도 나와요. 사진은 이 브라우저에만 저장돼요.</p><div class="alb">${FILMS.map((f,i)=>`<figure>${poster(i)}<div class="acts"><button data-up="${i}">${PH[i]?"사진 바꾸기":"사진 올리기"}</button>${PH[i]?`<button data-rm="${i}">지우기</button>`:""}</div></figure>`).join("")}</div>`;
@@ -503,7 +505,7 @@ function openEnv(cid){flash();
   writeResult(cid,{opened:true,winner:unan?a:only,unan,joint:false});
 }
 function decide(k){
-  const c=CATS[idx];const a=B.yeonji.picks[c.id]?.v||"",b=B.dain.picks[c.id]?.v||"";
+  const c=SHOW[idx];const a=B.yeonji.picks[c.id]?.v||"",b=B.dain.picks[c.id]?.v||"";
   writeResult(c.id,{opened:true,winner:k==="a"?a:k==="b"?b:`${a} & ${b}`,unan:false,joint:k==="j"});
 }
 const GOLDS=["#fff3c8","#f6d98c","#e8c56b","#c99a3c","#a87c2c","#fbe7b0"];
@@ -547,7 +549,7 @@ function playFanfare(){
   }catch(e){}
 }
 function checkWin(){
-  const c=CATS[idx];if(!c)return;const w=R[c.id]?.winner;const key=c.id+"|"+w;
+  const c=SHOW[idx];if(!c)return;const w=R[c.id]?.winner;const key=c.id+"|"+w;
   if(w&&key!==lastWin){lastWin=key;fanfare()}else if(!w)lastWin="";
 }
 
