@@ -216,6 +216,12 @@ body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-ev
 body::before{background:radial-gradient(ellipse 70% 50% at 50% -5%,rgba(236,196,108,.26),transparent 70%),radial-gradient(ellipse 45% 40% at -5% 55%,rgba(210,160,70,.14),transparent 70%),radial-gradient(ellipse 45% 40% at 105% 72%,rgba(210,160,70,.14),transparent 70%),radial-gradient(ellipse 80% 40% at 50% 112%,rgba(236,196,108,.2),transparent 70%),radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55)),#0b0907}
 body::after{background:radial-gradient(1.6px 1.6px at 12% 22%,rgba(255,226,160,.8),transparent),radial-gradient(1.2px 1.2px at 27% 64%,rgba(255,226,160,.6),transparent),radial-gradient(2px 2px at 41% 12%,rgba(255,226,160,.7),transparent),radial-gradient(1.4px 1.4px at 58% 82%,rgba(255,226,160,.6),transparent),radial-gradient(1.8px 1.8px at 73% 34%,rgba(255,226,160,.75),transparent),radial-gradient(1.2px 1.2px at 88% 58%,rgba(255,226,160,.6),transparent),radial-gradient(1.5px 1.5px at 6% 88%,rgba(255,226,160,.6),transparent),radial-gradient(1.3px 1.3px at 94% 14%,rgba(255,226,160,.7),transparent),radial-gradient(circle at 82% 26%,rgba(255,210,130,.07) 0 30px,transparent 70px),radial-gradient(circle at 16% 44%,rgba(255,210,130,.06) 0 40px,transparent 90px),radial-gradient(circle at 64% 92%,rgba(255,210,130,.06) 0 36px,transparent 80px);animation:twinkle 5s ease-in-out infinite alternate}
 @keyframes twinkle{from{opacity:.45}to{opacity:1}}
+.next{display:flex;align-items:center;justify-content:center;gap:18px;margin:34px 0 22px}
+.next span{color:var(--mut);font-size:clamp(20px,5vw,28px);opacity:.55}
+.next i{position:relative;width:min(90px,18vw);height:1px;background:linear-gradient(90deg,rgba(179,163,135,.5),var(--gold))}
+.next i::after{content:"";position:absolute;right:-1px;top:-4px;border:4.5px solid transparent;border-left:7px solid var(--gold);border-right:0}
+.next b{font-size:clamp(52px,13vw,96px);font-weight:700;letter-spacing:.06em;background:linear-gradient(180deg,#fff3cc,#e8bf62 55%,#a87a2c);-webkit-background-clip:text;background-clip:text;color:transparent;animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{from{filter:drop-shadow(0 0 6px rgba(255,214,130,.25))}to{filter:drop-shadow(0 0 24px rgba(255,214,130,.85))}}
 .stage{overflow:hidden;isolation:isolate}
 .stage::before,.stage::after{content:"";position:absolute;top:-8%;width:70%;height:125%;z-index:-1;pointer-events:none;transform-origin:50% 0;background:conic-gradient(from 180deg at 50% 0,transparent 0 166deg,rgba(255,226,160,.17) 174deg 186deg,transparent 194deg);animation:sweep 7s ease-in-out infinite alternate}
 .stage::before{left:-12%}.stage::after{right:-12%;animation-delay:-3.5s;animation-direction:alternate-reverse}
@@ -466,7 +472,8 @@ function renderShow(){
   if(idx<0){
     stage=`<p class="cnt">RED CARPET</p><h2>지금부터 시상식을 시작합니다</h2><p class="d">20개 부문, 20개의 봉투. 한 부문씩 함께 열어봐요.</p><div class="nav"><button class="btn gold" data-go="0">시상식 시작</button></div>`;
   }else if(idx>=CATS.length){
-    stage=`<p class="cnt">CLOSING</p><h2>모든 트로피가 주인을 찾았어요</h2><p class="d">올해도 같이 봐줘서 고마워요. 내년 시상식에서 만나요.</p><div class="nav"><button class="btn" data-go="${CATS.length-1}">마지막 부문 다시 보기</button><button class="btn" data-go="0">처음부터 다시 보기</button></div>`;
+    const un=SHOW.filter(c=>R[c.id]?.unan).length;
+    stage=`<p class="cnt">CLOSING · SEE YOU IN 2027</p><h2>2027년에도, 같이 보자</h2><p class="d">올해 우리는 26편을 함께 봤고, 20개의 트로피가 주인을 찾았어요.${un?` 그중 ${un}개는 둘의 마음이 똑같았어요.`:""}</p><div class="next" aria-label="2026년에서 2027년으로"><span class="en">2026</span><i></i><b class="en">2027</b></div><p class="d">명작도, 망작도, 졸린 영화까지 전부 같이 봐요.<br>제2회 영화동아리 어워즈에서 만나요.</p><div class="nav"><button class="btn" data-go="${CATS.length-1}">마지막 부문 다시 보기</button><button class="btn" data-go="0">처음부터 다시 보기</button></div>`;
   }else{
     const c=SHOW[idx],r=R[c.id]||{};
     const a=B.yeonji.picks[c.id]||{},b=B.dain.picks[c.id]||{};
@@ -496,7 +503,7 @@ async function shrink(f){
   c.getContext("2d").drawImage(bm,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.78);
 }
 
-function setIdx(n){idx=Math.max(-1,Math.min(CATS.length,n));persist();renderShow();checkWin();window.scrollTo({top:$("#ceremony").offsetTop-60,behavior:"smooth"})}
+function setIdx(n){const was=idx;idx=Math.max(-1,Math.min(CATS.length,n));persist();renderShow();checkWin();if(idx===CATS.length&&was!==idx)fanfare();window.scrollTo({top:$("#ceremony").offsetTop-60,behavior:"smooth"})}
 function writeResult(cid,data){R[cid]={cid,...data};persist();renderShow();checkWin()}
 function openEnv(cid){flash();
   const a=B.yeonji.picks[cid]?.v,b=B.dain.picks[cid]?.v;
