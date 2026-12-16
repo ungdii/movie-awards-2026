@@ -210,7 +210,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px 40px}
 footer button{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:44px;font-size:13px}
 /* 오스카풍 블랙 & 골드 */
-.hero{background:radial-gradient(ellipse 36% 58% at 50% 16%,rgba(255,214,140,.3),transparent 70%),#0b0907;padding:58px 18px 50px;border-bottom:1px solid var(--line)}
+html{background:#0b0907}
+body{background:transparent}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before{background:radial-gradient(ellipse 70% 50% at 50% -5%,rgba(236,196,108,.26),transparent 70%),radial-gradient(ellipse 45% 40% at -5% 55%,rgba(210,160,70,.14),transparent 70%),radial-gradient(ellipse 45% 40% at 105% 72%,rgba(210,160,70,.14),transparent 70%),radial-gradient(ellipse 80% 40% at 50% 112%,rgba(236,196,108,.2),transparent 70%),radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55)),#0b0907}
+body::after{background:radial-gradient(1.6px 1.6px at 12% 22%,rgba(255,226,160,.8),transparent),radial-gradient(1.2px 1.2px at 27% 64%,rgba(255,226,160,.6),transparent),radial-gradient(2px 2px at 41% 12%,rgba(255,226,160,.7),transparent),radial-gradient(1.4px 1.4px at 58% 82%,rgba(255,226,160,.6),transparent),radial-gradient(1.8px 1.8px at 73% 34%,rgba(255,226,160,.75),transparent),radial-gradient(1.2px 1.2px at 88% 58%,rgba(255,226,160,.6),transparent),radial-gradient(1.5px 1.5px at 6% 88%,rgba(255,226,160,.6),transparent),radial-gradient(1.3px 1.3px at 94% 14%,rgba(255,226,160,.7),transparent),radial-gradient(circle at 82% 26%,rgba(255,210,130,.07) 0 30px,transparent 70px),radial-gradient(circle at 16% 44%,rgba(255,210,130,.06) 0 40px,transparent 90px),radial-gradient(circle at 64% 92%,rgba(255,210,130,.06) 0 36px,transparent 80px);animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.45}to{opacity:1}}
+.hero{background:radial-gradient(ellipse 36% 58% at 50% 16%,rgba(255,214,140,.3),transparent 70%);padding:58px 18px 50px;border-bottom:1px solid var(--line)}
 .rays{position:absolute;left:0;right:0;top:-10%;height:110%;background:repeating-conic-gradient(from 0deg at 50% 20%,rgba(255,222,155,.08) 0 3deg,transparent 3deg 11deg);-webkit-mask-image:radial-gradient(ellipse 55% 62% at 50% 20%,#000 15%,transparent 70%);mask-image:radial-gradient(ellipse 55% 62% at 50% 20%,#000 15%,transparent 70%);pointer-events:none}
 .hero>*{position:relative}
 .trophy{width:200px;filter:drop-shadow(0 0 44px rgba(255,208,125,.6))}
@@ -235,7 +241,7 @@ footer button{background:none;border:0;color:var(--mut);text-decoration:underlin
 .cat{background:#13110e;border-radius:4px}
 .choose,.cat input{border-radius:3px}
 .sealbar{background:linear-gradient(transparent,rgba(11,9,7,.97) 30%)}
-.stage{background:radial-gradient(ellipse 28% 78% at 50% 0,rgba(255,226,160,.3),transparent 72%),radial-gradient(ellipse 60% 18% at 50% 100%,rgba(220,180,94,.15),transparent 70%),#0b0907}
+.stage{background:radial-gradient(ellipse 28% 78% at 50% 0,rgba(255,226,160,.3),transparent 72%),radial-gradient(ellipse 60% 18% at 50% 100%,rgba(220,180,94,.15),transparent 70%)}
 .stage h2{font-weight:500;letter-spacing:.04em}
 .stage .g{border-radius:2px}
 .pk,.roll li,.code{border-radius:4px;background:#13110e}
