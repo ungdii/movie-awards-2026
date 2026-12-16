@@ -307,7 +307,7 @@ const CATS=[
 ["c20","특별상","이걸 같이 봐서 다행이상","명작이든 망작이든, 함께 봤다는 사실이 가장 좋았던 영화","film"]
 ].map(([id,g,n,d,k,ph])=>({id,g,n,d,k,ph}));
 const GROUPS=[...new Set(CATS.map(c=>c.g))];
-const ORDER=["c13","c12","c11","c10","c09","c08","c16","c15","c14","c17","c18","c19","c06","c07","c05","c03","c04","c02","c01","c20"];
+const ORDER=["c13","c12","c11","c10","c09","c08","c16","c15","c14","c17","c18","c19","c06","c07","c05","c03","c04","c02","c20","c01"];
 const SHOW=ORDER.map(id=>CATS.find(c=>c.id===id));
 const WHO={yeonji:"연지",dain:"다인"};
 /* 별점표 데이터: {t:영화, yr:연지 별점, dr:다인 별점, yt:[연지 체크], dt:[다인 체크], yn:연지 한줄평, dn:다인 한줄평}, 체크 값은 tear, laugh, sleep, scare, love */
