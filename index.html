@@ -216,6 +216,12 @@ body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-ev
 body::before{background:radial-gradient(ellipse 70% 50% at 50% -5%,rgba(236,196,108,.26),transparent 70%),radial-gradient(ellipse 45% 40% at -5% 55%,rgba(210,160,70,.14),transparent 70%),radial-gradient(ellipse 45% 40% at 105% 72%,rgba(210,160,70,.14),transparent 70%),radial-gradient(ellipse 80% 40% at 50% 112%,rgba(236,196,108,.2),transparent 70%),radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55)),#0b0907}
 body::after{background:radial-gradient(1.6px 1.6px at 12% 22%,rgba(255,226,160,.8),transparent),radial-gradient(1.2px 1.2px at 27% 64%,rgba(255,226,160,.6),transparent),radial-gradient(2px 2px at 41% 12%,rgba(255,226,160,.7),transparent),radial-gradient(1.4px 1.4px at 58% 82%,rgba(255,226,160,.6),transparent),radial-gradient(1.8px 1.8px at 73% 34%,rgba(255,226,160,.75),transparent),radial-gradient(1.2px 1.2px at 88% 58%,rgba(255,226,160,.6),transparent),radial-gradient(1.5px 1.5px at 6% 88%,rgba(255,226,160,.6),transparent),radial-gradient(1.3px 1.3px at 94% 14%,rgba(255,226,160,.7),transparent),radial-gradient(circle at 82% 26%,rgba(255,210,130,.07) 0 30px,transparent 70px),radial-gradient(circle at 16% 44%,rgba(255,210,130,.06) 0 40px,transparent 90px),radial-gradient(circle at 64% 92%,rgba(255,210,130,.06) 0 36px,transparent 80px);animation:twinkle 5s ease-in-out infinite alternate}
 @keyframes twinkle{from{opacity:.45}to{opacity:1}}
+.alb.rev{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.alb.rev figure{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px 16px;align-content:start;padding:12px;border:1px solid var(--line);border-radius:4px;background:#13110e}
+.alb.rev .tc{grid-row:span 2;--fs:14px}
+.rv p{margin:0 0 10px;font-size:14px;line-height:1.5}
+.rv b{display:block;color:var(--gold);font-size:12px;letter-spacing:.04em;margin-bottom:2px}
+.alb.rev .acts{align-self:end}
 .next{display:flex;align-items:center;justify-content:center;gap:18px;margin:34px 0 22px}
 .next span{color:var(--mut);font-size:clamp(20px,5vw,28px);opacity:.55}
 .next i{position:relative;width:min(90px,18vw);height:1px;background:linear-gradient(90deg,rgba(179,163,135,.5),var(--gold))}
@@ -495,8 +501,10 @@ function renderShow(){
   }
   el.innerHTML=`<div class="stage">${stage}</div><div class="wrap roll"><h3>명예의 전당</h3><p class="muted" style="margin:0">부문을 누르면 그 무대로 이동해요.</p><ol>${SHOW.map((c,i)=>{const w=R[c.id]?.winner;return `<li class="${i===idx?"now":""}"><button data-go="${i}"><span class="no en" style="letter-spacing:0">${i+1}</span><span class="t"><small>${esc(c.g)} · ${esc(c.n)}</small>${w?`<b>${esc(w)}</b>`:'<span class="muted">발표 전</span>'}</span></button></li>`}).join("")}</ol></div>`;
 }
+function rv(i){const x=rt(FILMS[i]);if(!x)return"";return `<div class="rv"><p><b>연지 ★ ${fmt(x.yr)}</b>${esc(x.yn)||"한줄평 없음"}</p><p><b>다인 ★ ${fmt(x.dr)}</b>${esc(x.dn)||"한줄평 없음"}</p></div>`}
 function renderAlbum(){
-  $("#album-body").innerHTML=`<div class="bhead"><div><p class="ed" style="margin:0 0 6px">2026 상영작 26편</p><h2>필름 앨범</h2></div></div><p class="muted" style="margin:6px 0 0">영화마다 그날 찍은 사진을 올려보세요. 티켓, 팝콘, 영화관 앞 사진 모두 좋아요. 올린 사진은 투표용지와 시상식 무대에도 나와요. 사진은 이 브라우저에만 저장돼요.</p><div class="alb">${FILMS.map((f,i)=>`<figure>${poster(i)}<div class="acts"><button data-up="${i}">${PH[i]?"사진 바꾸기":"사진 올리기"}</button>${PH[i]?`<button data-rm="${i}">지우기</button>`:""}</div></figure>`).join("")}</div>`;
+  const op=B.yeonji.sealed&&B.dain.sealed;
+  $("#album-body").innerHTML=`<div class="bhead"><div><p class="ed" style="margin:0 0 6px">2026 상영작 26편</p><h2>필름 앨범</h2></div></div><p class="muted" style="margin:6px 0 0">영화마다 그날 찍은 사진을 올려보세요. 티켓, 팝콘, 영화관 앞 사진 모두 좋아요. 올린 사진은 투표용지와 시상식 무대에도 나와요. 사진은 이 브라우저에만 저장돼요.</p><p class="muted" style="margin:10px 0 0;color:var(--gold)">${op?"두 봉투가 모두 봉인돼서 서로의 별점과 한줄평이 공개됐어요.":"서로의 별점과 한줄평은 두 사람 모두 봉투를 봉인하면 여기에 공개돼요."}</p><div class="alb ${op?"rev":""}">${FILMS.map((f,i)=>`<figure>${poster(i)}${op?rv(i):""}<div class="acts"><button data-up="${i}">${PH[i]?"사진 바꾸기":"사진 올리기"}</button>${PH[i]?`<button data-rm="${i}">지우기</button>`:""}</div></figure>`).join("")}</div>`;
 }
 async function shrink(f){
   const bm=await createImageBitmap(f);const s=Math.min(1,700/Math.max(bm.width,bm.height));
