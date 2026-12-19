@@ -402,16 +402,26 @@ const chooseInner=v=>`${posterOf(v)}<span>${esc(v)}</span>`;
 
 /* 봉투 코드 */
 const enc=o=>"MC26:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
-function myCode(){return enc({who:me,picks:B[me].picks})}
+function myCode(){const picks={};CATS.forEach(c=>{const p=B[me].picks[c.id];if(p&&((p.v||"").trim()||(p.note||"").trim()))picks[c.id]={v:p.v||"",note:p.note||""}});return enc({who:me,picks})}
+const onGH=/github\.io$/.test(location.hostname);
+const myLink=()=>location.origin+location.pathname+"#mc26="+encodeURIComponent(myCode().slice(5));
+function rmsg(t,ok){const el=$("#rmsg");if(el){el.textContent=t;el.style.color=ok?"var(--gold)":"#ff9a8a"}sys(t)}
 function receive(txt){
-  try{
-    const o=JSON.parse(decodeURIComponent(escape(atob(String(txt).trim().replace(/^MC26:/,"").replace(/\s+/g,"")))));
-    if(!o||!WHO[o.who]||typeof o.picks!=="object")throw 0;
-    const picks={};CATS.forEach(c=>{const p=o.picks[c.id];if(p&&typeof p==="object")picks[c.id]={v:String(p.v||"").slice(0,200),note:String(p.note||"").slice(0,300)}});
-    B[o.who]={picks,sealed:true};persist();renderAll();sys(`${WHO[o.who]}의 봉투를 받았어요.`);
-  }catch(e){sys("봉투 코드를 읽지 못했어요. 코드를 처음부터 끝까지 다 복사했는지 확인해 주세요.")}
+  let t=String(txt||"");const at=t.indexOf("MC26:");
+  if(!t.trim()){rmsg("붙여넣은 내용이 없어요.");return}
+  if(at<0){rmsg("봉투 코드를 찾지 못했어요. MC26: 으로 시작하는 코드를 통째로 붙여넣어 주세요.");return}
+  t=t.slice(at+5).replace(/[^A-Za-z0-9+/=_-]/g,"").replace(/-/g,"+").replace(/_/g,"/").replace(/=+$/,"");
+  while(t.length%4)t+="=";
+  let o;
+  try{o=JSON.parse(decodeURIComponent(escape(atob(t))))}catch(e){rmsg("코드가 중간에 잘린 것 같아요. 카톡에서 메시지의 '전체보기'를 눌러 끝까지 복사하거나, 링크로 받아 주세요.");return}
+  if(!o||!WHO[o.who]||typeof o.picks!=="object"){rmsg("이 시상식의 봉투 코드가 아니에요.");return}
+  const picks={};CATS.forEach(c=>{const p=o.picks[c.id];if(p&&typeof p==="object")picks[c.id]={v:String(p.v||"").slice(0,200),note:String(p.note||p.n||"").slice(0,300)}});
+  B[o.who]={picks,sealed:true};persist();
+  const both=B.yeonji.sealed&&B.dain.sealed;
+  renderAll();sys(`${WHO[o.who]}의 봉투를 받았어요. ${CATS.filter(c=>(picks[c.id]?.v||"").trim()).length}개 부문에 투표돼 있어요.${both?" 이제 시상식 무대가 열렸어요!":""}`);
+  if(both)location.hash="#ceremony";window.scrollTo({top:0,behavior:"smooth"});
 }
-const recvBox=w=>`<div class="code"><h4>${WHO[w]}의 봉투 받기</h4><p>${WHO[w]}가 다른 기기에서 투표했다면, 보내준 봉투 코드를 여기에 붙여넣으세요.</p><textarea id="incode" placeholder="MC26:..." aria-label="봉투 코드"></textarea><div class="btns"><button class="btn gold" id="recv">봉투 받기</button></div></div>`;
+const recvBox=w=>`<div class="code"><h4>${w?WHO[w]+"의 ":"상대 "}봉투 받기</h4><p>다른 기기에서 투표했다면, 받은 봉투 코드를 여기에 통째로 붙여넣으세요.</p><textarea id="incode" placeholder="MC26:..." aria-label="봉투 코드"></textarea><p id="rmsg" role="status" style="margin:0 0 10px"></p><div class="btns"><button class="btn gold" id="recv">봉투 받기</button></div></div>`;
 
 function renderJudges(){
   $("#judges").innerHTML=Object.keys(WHO).map(w=>{
@@ -430,7 +440,7 @@ function renderVote(){
   if(B[me].sealed){
     el.innerHTML=`<div class="sealed"><div class="wax">26</div><h2>${WHO[me]}의 봉투가 봉인됐어요</h2><p>${B[other].sealed?"두 봉투가 모두 모였어요. 시상식 무대로 가볼까요?":`20개 부문 중 ${filled(me)}개에 투표했어요. 이제 ${WHO[other]} 차례예요.`}</p>
     <div class="btns">${B[other].sealed?'<a class="btn gold" href="#ceremony" style="text-decoration:none;display:inline-grid;place-items:center">시상식 무대로</a>':`<button class="btn gold" data-me="${other}">이 기기에서 ${WHO[other]} 투표하기</button>`}${idx<0?'<button class="btn" id="unseal">봉인 풀고 고치기</button>':""}</div>
-    <div class="code"><h4>다른 기기로 봉투 보내기</h4><p>시상식을 ${WHO[other]}의 기기에서 연다면, 이 코드를 복사해서 카톡 등으로 보내주세요.</p><textarea readonly id="mycode" aria-label="내 봉투 코드">${esc(myCode())}</textarea><div class="btns"><button class="btn" id="copy">봉투 코드 복사</button></div></div>
+    <div class="code"><h4>다른 기기로 봉투 보내기</h4><p>시상식을 ${WHO[other]}의 기기에서 연다면, 이 코드를 복사해서 카톡 등으로 보내주세요.</p><textarea readonly id="mycode" aria-label="내 봉투 코드">${esc(myCode())}</textarea><div class="btns">${onGH?'<button class="btn gold" id="copylink">링크로 복사 (추천)</button>':""}<button class="btn" id="copy">봉투 코드 복사</button></div>${onGH?`<p style="margin:10px 0 0">링크를 받은 사람은 카톡 안이 아니라, 평소 이 페이지를 열던 브라우저(사파리·크롬)에서 열어야 해요. 브라우저마다 저장된 투표가 따로예요.</p>`:""}</div>
     ${B[other].sealed?"":recvBox(other)}</div>`;
     return;
   }
@@ -473,7 +483,7 @@ function renderShow(){
   const el=$("#show-body");
   if(!(B.yeonji.sealed&&B.dain.sealed)){
     const wait=Object.keys(WHO).filter(w=>!B[w].sealed);
-    el.innerHTML=`<div class="lock"><div class="wax">?</div><h2>무대 뒤 준비 중</h2><p>${wait.map(w=>WHO[w]).join(", ")}의 봉투가 아직 도착하지 않았어요. 두 봉투가 모두 봉인되면 커튼이 올라가요.</p>${wait.length===1?recvBox(wait[0]):""}</div>`;return;
+    el.innerHTML=`<div class="lock"><div class="wax">?</div><h2>무대 뒤 준비 중</h2><p>${wait.map(w=>WHO[w]).join(", ")}의 봉투가 아직 도착하지 않았어요. 두 봉투가 모두 봉인되면 커튼이 올라가요.</p>${recvBox(wait.length===1?wait[0]:"")}</div>`;return;
   }
   let stage;
   if(idx<0){
@@ -588,6 +598,7 @@ document.addEventListener("click",async e=>{
   if(t.id==="unseal"){B[me].sealed=false;persist();renderAll();return}
   if(t.id==="copy"){const ta=$("#mycode");try{await navigator.clipboard.writeText(ta.value);sys("봉투 코드를 복사했어요.")}catch(err){ta.select();sys("코드를 길게 눌러 전체 선택 후 복사해 주세요.")}return}
   if(t.id==="recv"){receive($("#incode").value);return}
+  if(t.id==="copylink"){const l=myLink();try{await navigator.clipboard.writeText(l);sys("봉투 링크를 복사했어요. 카톡으로 보내주세요.")}catch(err){const ta=$("#mycode");ta.value=l;ta.select();sys("링크를 길게 눌러 전체 선택 후 복사해 주세요.")}return}
   if(t.id==="snd"){SOUND=!SOUND;persist();renderShow();return}
   if(t.dataset.go!==undefined){setIdx(+t.dataset.go);return}
   if(t.dataset.open){openEnv(t.dataset.open);return}
@@ -626,6 +637,7 @@ function sparkle(x,y){
 }
 document.addEventListener("pointerdown",e=>{if(e.target.closest("button,a,input,textarea"))sparkle(e.clientX,e.clientY)});
 route();renderAll();
+if(location.hash.startsWith("#mc26=")){const c=decodeURIComponent(location.hash.slice(6));history.replaceState(null,"",location.pathname+"#vote");route();receive("MC26:"+c)}
 }
 </script>
 </body>
